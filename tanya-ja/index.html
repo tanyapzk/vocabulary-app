@@ -2604,6 +2604,13 @@
 
     /* экран урока — на весь экран (и на компьютере тоже); цвет — через переменную */
     .lesson-screen { background: var(--lesson-grad, var(--c-bg)); }
+    /* iOS 26 Safari: цвет верхней полосы (часы, батарея) берётся из background-color закреплённых (fixed) элементов,
+       а не из <meta theme-color>. Градиент Safari не читает, и после закрытия урока цвет «залипал».
+       1) у экрана урока сплошной background-color = верхний цвет урока;
+       2) постоянная полоса #ios-top-tint цвета фона страницы (под всем содержимым) — когда урок закрыт, Safari берёт её. */
+    .lesson-screen { background-color: var(--lesson-top, var(--c-bg)); }
+    html { background-color: var(--c-bg); }
+    #ios-top-tint { position: fixed; top: 0; left: 0; right: 0; height: 100px; background-color: var(--c-bg); z-index: 0; pointer-events: none; }
 
     /* Listening: Hint справа сверху, плеер-дорожка, скорость мелким текстом */
     .ls-hint-box { margin: 10px 0 0; }
@@ -2816,6 +2823,7 @@ rt { font-size: 0.42em; font-weight: 700; letter-spacing: 0.02em; color: inherit
 </style>
 </head>
 <body>
+  <div id="ios-top-tint" aria-hidden="true"></div>
 
   <div class="glow-spot-left"></div>
   <div class="glow-spot-right"></div>
@@ -10618,7 +10626,7 @@ let currentCardIdx = 0;
     document.body.style.overflow = '';
     // после закрытия экран урока (fixed, во весь экран, с градиентом цвета урока) полностью убираем: иначе его цвет мог «залипать» в верхней полосе Safari на iPhone
     clearTimeout(window.__lsHide);
-    window.__lsHide = setTimeout(function () { el.style.display = 'none'; el.style.removeProperty('--lesson-grad'); el.style.removeProperty('--lesson-bg'); }, 700);
+    window.__lsHide = setTimeout(function () { el.style.display = 'none'; el.style.removeProperty('--lesson-grad'); el.style.removeProperty('--lesson-bg'); el.style.removeProperty('--lesson-top'); }, 700);
     // NOTE: colour is deliberately NOT reset here. This also runs when heading into that lesson's
     // own flashcards (startPractice -> closeLesson, then the trainer screen opens) — resetting to
     // white at that exact moment is what left a plain white gap under the flashcards on a phone,
