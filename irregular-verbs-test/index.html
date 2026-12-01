@@ -21,12 +21,21 @@ input{font:inherit}
 .sub{font-size:12.5px;color:var(--muted);font-weight:700}
 .row{display:flex;align-items:center;gap:10px}
 .sp{justify-content:space-between}
-.brand{flex:none;display:flex;align-items:center;gap:12px;margin:2px 0 14px;padding:12px 14px;border-radius:20px;background:linear-gradient(135deg,#fff,var(--ps));box-shadow:0 6px 18px -10px rgba(60,110,200,.5)}
-.brand .logo{flex:none;width:46px;height:46px;border-radius:14px;background:linear-gradient(160deg,var(--p),var(--psh));display:grid;place-items:center;box-shadow:0 4px 0 var(--pi)}
-.brand .logo span{font:700 15px Fredoka,Nunito,sans-serif;color:#fff;letter-spacing:.5px}
-.brand b{display:block;font:600 22px Fredoka,Nunito,sans-serif;color:var(--ink);line-height:1.1}
-.brand b i{font-style:normal;color:var(--hot)}
-.brand small{display:block;font-size:12.5px;color:var(--muted);font-weight:700;margin-top:2px}
+.brand{flex:none;margin:6px 0 14px}
+.brand .bt{font:700 36px/1 Fredoka,Nunito,sans-serif;color:var(--ink);letter-spacing:-.5px}
+.brand .bt span{color:var(--hot);background:linear-gradient(transparent 64%,#FFE39A 64%);padding:0 2px}
+.brand .bs{font-size:13px;color:var(--muted);font-weight:800;margin-top:6px}
+.us{font-size:8.5px;font-weight:900;color:var(--csh);margin-left:2px;letter-spacing:.3px;vertical-align:super}
+.playing{background:var(--ps)!important;outline:2.5px solid var(--p)!important;color:var(--hot)!important;transition:.15s}
+.opt.sel,.tile.sel{border-color:var(--p);background:var(--ps);box-shadow:0 4px 0 var(--okb);color:var(--pi)}
+.cstat{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:4px 0 12px}
+.cstat div{background:#fff;border-radius:16px;padding:10px 6px;text-align:center;box-shadow:0 4px 0 var(--line)}
+.cstat b{display:block;font:600 24px Fredoka,Nunito,sans-serif}
+.cstat small{font-size:11px;font-weight:800;color:var(--muted)}
+.ctag{font-size:10.5px;font-weight:900;padding:3px 7px;border-radius:99px;justify-self:end;white-space:nowrap}
+.ctag.k{background:var(--ps);color:var(--pi)}.ctag.l{background:var(--no);color:var(--noi)}.ctag.n{color:var(--muted)}
+.crow{display:grid;grid-template-columns:1fr 1fr 1fr 52px;align-items:center;gap:4px;padding:9px 2px;border-bottom:1px solid var(--line);font-weight:800;font-size:14px;width:100%;text-align:left}
+.crow:last-child{border:0}
 .hi{font:600 23px Fredoka,Nunito,sans-serif}
 .hl{color:var(--hot)}
 .mt{margin-top:auto}
@@ -258,79 +267,13 @@ input{font:inherit}
 
 <script>
 /* ===== DATA ===== [V1, V2, V3, перевод, предложение с ___, какая форма в предложении (1=V2, 2=V3), ответ если особый] */
-const ISL=[
- {id:'top',name:'Top 11',gi:'Top',rule:'Самые нужные глаголы английского. Формы у каждого свои, их стоит выучить первыми.',v:[
-  ['be','was/were','been','быть','I ___ at home all day yesterday.',1,'was'],
-  ['have','had','had','иметь','We ___ a great time at the party.',1],
-  ['do','did','done','делать','Have you ___ your homework?',2],
-  ['say','said','said','сказать','She ___ hello to everyone.',1],
-  ['go','went','gone','идти, ехать','They ___ to the beach last summer.',1],
-  ['get','got','got','получать','I ___ a letter from my friend.',1],
-  ['make','made','made','делать, создавать','Mum has ___ a cake for us.',2],
-  ['know','knew','known','знать','I have ___ him for ten years.',2],
-  ['take','took','taken','брать','He ___ my pen without asking.',1],
-  ['see','saw','seen','видеть','Have you ever ___ a whale?',2],
-  ['come','came','come','приходить','She ___ home very late.',1]]},
- {id:'aaa',name:'A-A-A',gi:'AAA',rule:'Все три формы <b class="hl">одинаковые</b>: cut — cut — cut. Ничего менять не нужно!',v:[
-  ['cut','cut','cut','резать','I ___ my finger yesterday.',1],
-  ['put','put','put','класть','Where have you ___ my keys?',2],
-  ['let','let','let','позволять','Dad ___ me use his laptop.',1],
-  ['hit','hit','hit','ударять','The ball ___ the window.',1],
-  ['set','set','set','ставить, устанавливать','She has ___ the table for dinner.',2],
-  ['cost','cost','cost','стоить','My new shoes ___ fifty dollars.',1],
-  ['shut','shut','shut','закрывать','He ___ the door quietly.',1],
-  ['hurt','hurt','hurt','ранить, болеть','I have ___ my knee.',2]]},
- {id:'ought',name:'-ought / -aught',gi:'-ought',rule:'2-я и 3-я формы одинаковые и кончаются на <b class="hl">-ought / -aught</b>.',v:[
-  ['buy','bought','bought','покупать','I ___ a new phone last week.',1],
-  ['think','thought','thought','думать','I ___ about you all day.',1],
-  ['bring','brought','brought','приносить','She ___ cookies to class.',1],
-  ['fight','fought','fought','драться, бороться','The two cats ___ all night.',1],
-  ['teach','taught','taught','учить, преподавать','She has ___ English for years.',2],
-  ['catch','caught','caught','ловить','The cat ___ a mouse.',1]]},
- {id:'dt',name:'d → t',gi:'d→t',rule:'На конце <b class="hl">d меняется на t</b>: send — sent — sent.',v:[
-  ['send','sent','sent','отправлять','I have ___ you an email.',2],
-  ['spend','spent','spent','тратить, проводить','We ___ the weekend at the lake.',1],
-  ['build','built','built','строить','They ___ a new school last year.',1],
-  ['lend','lent','lent','одалживать','My friend ___ me his bike.',1],
-  ['bend','bent','bent','сгибать','He ___ down to tie his shoe.',1]]},
- {id:'c1',name:'Контрольная',ctrl:['top','aaa','ought','dt'],rule:'Глаголы из островов 1–4 вперемешку. Проверь себя!'},
- {id:'iau',name:'i – a – u',gi:'i-a-u',rule:'Гласная меняется <b class="hl">i → a → u</b>: sing — sang — sung.',v:[
-  ['begin','began','begun','начинать','The film has already ___.',2],
-  ['drink','drank','drunk','пить','I ___ two cups of tea this morning.',1],
-  ['sing','sang','sung','петь','She ___ a beautiful song.',1],
-  ['swim','swam','swum','плавать','Have you ever ___ in the ocean?',2],
-  ['ring','rang','rung','звонить','The phone ___ at midnight.',1],
-  ['sink','sank','sunk','тонуть','The Titanic ___ in 1912.',1]]},
- {id:'ew',name:'-ew / -own',gi:'-ew',rule:'2-я форма на <b class="hl">-ew</b>, 3-я на <b class="hl">-own / -awn</b>: grow — grew — grown.',v:[
-  ['grow','grew','grown','расти','The kids have ___ so much!',2],
-  ['throw','threw','thrown','бросать','He ___ the ball to his dog.',1],
-  ['blow','blew','blown','дуть','The wind ___ all night.',1],
-  ['fly','flew','flown','летать','We ___ to Rome last spring.',1],
-  ['draw','drew','drawn','рисовать','She has ___ a picture of her cat.',2]]},
- {id:'ee',name:'ee → e',gi:'ee→e',rule:'Долгий звук становится <b class="hl">коротким</b>, 2-я и 3-я формы одинаковые: keep — kept — kept.',v:[
-  ['keep','kept','kept','хранить, держать','She ___ all my letters.',1],
-  ['sleep','slept','slept','спать','I ___ for ten hours!',1],
-  ['feel','felt','felt','чувствовать','I ___ tired after work.',1],
-  ['meet','met','met','встречать','Have you ___ my sister?',2],
-  ['leave','left','left','уходить, оставлять','He ___ his bag on the bus.',1]]},
- {id:'oen',name:'o — o + en',gi:'o-en',rule:'2-я форма с <b class="hl">o</b>, 3-я — та же плюс <b class="hl">-en</b>: break — broke — broken.',v:[
-  ['break','broke','broken','ломать','Who has ___ my cup?',2],
-  ['speak','spoke','spoken','говорить','She ___ to the teacher after class.',1],
-  ['choose','chose','chosen','выбирать','Have you ___ a dress for the party?',2],
-  ['steal','stole','stolen','красть','Someone has ___ my bike!',2],
-  ['wake','woke','woken','просыпаться','I ___ up at six today.',1],
-  ['forget','forgot','forgotten','забывать','I have ___ his name.',2]]},
- {id:'ien',name:'i — o — i + en',gi:'i-o-en',rule:'<b class="hl">i → o → i + en</b>: write — wrote — written.',v:[
-  ['write','wrote','written','писать','I have ___ three emails today.',2],
-  ['drive','drove','driven','водить машину','Dad ___ us to school.',1],
-  ['ride','rode','ridden','ездить верхом','Have you ever ___ a horse?',2],
-  ['rise','rose','risen','подниматься','The sun ___ at seven o\'clock.',1]]},
- {id:'c2',name:'Контрольная',ctrl:['iau','ew','ee','oen','ien'],rule:'Глаголы из островов 6–10 вперемешку. Проверь себя!'}
-];
-const FREQ='be have do say go get make know think take see come put let feel leave keep begin meet bring write set buy speak spend build send choose forget drive break grow teach fly cost sleep hit catch cut draw throw fight shut sing hurt drink wake lend rise swim ride steal ring blow sink bend'.split(' ');
-const VB={};ISL.forEach(is=>is.v&&is.v.forEach(a=>{VB[a[0]]={v:[a[0],a[1],a[2]],ru:a[3],s:a[4],f:a[5],ans:a[6],isl:is.id,rank:FREQ.indexOf(a[0])+1}}));
-ISL.forEach(is=>{if(is.ctrl)is.v=null;is.verbs=is.ctrl?is.ctrl.flatMap(id=>ISL.find(x=>x.id===id).v.map(a=>a[0])):is.v.map(a=>a[0])});
+const ISL=[{"id": "top", "name": "Top 11", "gi": "Top", "rule": "Самые нужные глаголы английского. Формы у каждого свои, их стоит выучить первыми.", "v": [["be", "was/were", "been", "быть", "I ___ at home all day yesterday.", 1, "was", null], ["have", "had", "had", "иметь", "We ___ a great time at the party.", 1, null, null], ["do", "did", "done", "делать", "Have you ___ your homework?", 2, null, null], ["say", "said", "said", "сказать", "She ___ hello to everyone.", 1, null, null], ["go", "went", "gone", "идти, ехать", "They ___ to the beach last summer.", 1, null, null], ["get", "got", "got/gotten*", "получать", "I ___ a letter from my friend.", 1, null, null], ["make", "made", "made", "делать, создавать", "Mum has ___ a cake for us.", 2, null, null], ["know", "knew", "known", "знать", "I have ___ him for ten years.", 2, null, null], ["take", "took", "taken", "брать", "He ___ my pen without asking.", 1, null, null], ["see", "saw", "seen", "видеть", "Have you ever ___ a whale?", 2, null, null], ["come", "came", "come", "приходить", "She ___ home very late.", 1, null, null]]}, {"id": "aaa", "name": "A-A-A", "gi": "AAA", "rule": "Все три формы <b class=\"hl\">одинаковые</b>: cut — cut — cut. Ничего менять не нужно!", "v": [["cut", "cut", "cut", "резать", "I ___ my finger yesterday.", 1, null, null], ["put", "put", "put", "класть", "Where have you ___ my keys?", 2, null, null], ["let", "let", "let", "позволять", "Dad ___ me use his laptop.", 1, null, null], ["set", "set", "set", "ставить, устанавливать", "She has ___ the table for dinner.", 2, null, null], ["hit", "hit", "hit", "ударять", "The ball ___ the window.", 1, null, null], ["shut", "shut", "shut", "закрывать", "He ___ the door quietly.", 1, null, null], ["cost", "cost", "cost", "стоить", "My new shoes ___ fifty dollars.", 1, null, null], ["hurt", "hurt", "hurt", "ранить, болеть", "I have ___ my knee.", 2, null, null]]}, {"id": "ought", "name": "-ought / -aught", "gi": "ght", "rule": "2-я и 3-я формы оканчиваются на <b class=\"hl\">-ought</b> или <b class=\"hl\">-aught</b>: buy — bought — bought, catch — caught — caught.", "v": [["buy", "bought", "bought", "покупать", "I ___ a new phone last week.", 1, null, null], ["think", "thought", "thought", "думать", "I ___ about you all day.", 1, null, null], ["bring", "brought", "brought", "приносить", "She ___ cookies to class.", 1, null, null], ["fight", "fought", "fought", "драться, бороться", "The two cats ___ all night.", 1, null, null], ["seek", "sought", "sought", "искать, стремиться", "They ___ help from the police.", 1, null, null], ["teach", "taught", "taught", "учить, преподавать", "She has ___ English for years.", 2, null, null], ["catch", "caught", "caught", "ловить", "The cat ___ a mouse.", 1, null, null]]}, {"id": "dt", "name": "d → t", "gi": "d→t", "rule": "Последняя <b class=\"hl\">d</b> меняется на <b class=\"hl\">t</b>: send — sent — sent. Сюда же lose — lost — lost.", "v": [["send", "sent", "sent", "отправлять", "I have ___ you an email.", 2, null, null], ["spend", "spent", "spent", "тратить, проводить", "We ___ the weekend at the lake.", 1, null, null], ["build", "built", "built", "строить", "They ___ a new school last year.", 1, null, null], ["lend", "lent", "lent", "одалживать", "My friend ___ me his bike.", 1, null, null], ["bend", "bent", "bent", "сгибать, наклоняться", "He ___ down to tie his shoe.", 1, null, null], ["lose", "lost", "lost", "терять", "I have ___ my keys again.", 2, null, null]]}, {"id": "iau", "name": "i — a — u", "gi": "iau", "rule": "<b class=\"hl\">i → a → u</b>: sing — sang — sung. Исключение: run — ran — run.", "v": [["begin", "began", "begun", "начинать", "The film has already ___.", 2, null, null], ["drink", "drank", "drunk", "пить", "I ___ two cups of tea this morning.", 1, null, null], ["sing", "sang", "sung", "петь", "She ___ a beautiful song.", 1, null, null], ["swim", "swam", "swum", "плавать", "Have you ever ___ in the ocean?", 2, null, null], ["ring", "rang", "rung", "звонить", "The phone ___ at midnight.", 1, null, null], ["sink", "sank", "sunk", "тонуть", "The Titanic ___ in 1912.", 1, null, null], ["shrink", "shrank", "shrunk", "садиться (об одежде), сжиматься", "My T-shirt ___ in the wash.", 1, null, null], ["run", "ran", "run", "бегать", "He ___ to the bus stop this morning.", 1, null, null]]}, {"id": "c1", "name": "Контрольная", "gi": "", "ctrl": ["top", "aaa", "ought", "dt", "iau"], "rule": "Глаголы островов 1–5 вперемешку. Проверь себя!"}, {"id": "ew", "name": "-ew / -own", "gi": "ew", "rule": "2-я форма на <b class=\"hl\">-ew</b>, 3-я на <b class=\"hl\">-own</b>: grow — grew — grown.", "v": [["grow", "grew", "grown", "расти", "The kids have ___ so much!", 2, null, null], ["throw", "threw", "thrown", "бросать", "He ___ the ball to his dog.", 1, null, null], ["blow", "blew", "blown", "дуть", "The wind ___ all night.", 1, null, null], ["fly", "flew", "flown", "летать", "We ___ to Rome last spring.", 1, null, null], ["draw", "drew", "drawn", "рисовать; вытаскивать", "She has ___ a picture of her cat.", 2, null, null], ["withdraw", "withdrew", "withdrawn", "снимать (деньги), отводить", "I ___ some money from the cash machine.", 1, null, null]]}, {"id": "ept", "name": "ee → e + t", "gi": "ept", "rule": "Долгое <b class=\"hl\">ee</b> становится коротким <b class=\"hl\">e</b>, в конце <b class=\"hl\">t</b>: sleep — slept — slept, feel — felt — felt.", "v": [["keep", "kept", "kept", "хранить, держать", "She ___ all my letters.", 1, null, null], ["sleep", "slept", "slept", "спать", "I ___ for ten hours!", 1, null, null], ["feel", "felt", "felt", "чувствовать", "I ___ tired after work.", 1, null, null], ["meet", "met", "met", "встречать", "Have you ___ my sister?", 2, null, null], ["sweep", "swept", "swept", "подметать", "Have you ___ the floor?", 2, null, null], ["weep", "wept", "wept", "плакать", "She ___ at the end of the film.", 1, null, null], ["creep", "crept", "crept", "подкрадываться", "The cat ___ up to the bird.", 1, null, null]]}, {"id": "oen", "name": "o + en", "gi": "o+en", "rule": "2-я форма с <b class=\"hl\">o</b>, 3-я с <b class=\"hl\">o + en</b>: choose — chose — chosen.", "v": [["break", "broke", "broken", "ломать", "Who has ___ my cup?", 2, null, null], ["speak", "spoke", "spoken", "говорить", "She ___ to the teacher after class.", 1, null, null], ["choose", "chose", "chosen", "выбирать", "Have you ___ a dress for the party?", 2, null, null], ["steal", "stole", "stolen", "красть", "Someone has ___ my bike!", 2, null, null], ["wake", "woke", "woken", "просыпаться", "I ___ up at six today.", 1, null, null], ["freeze", "froze", "frozen", "замерзать", "The lake has ___.", 2, null, null], ["awake", "awoke", "awoken", "пробуждаться", "I ___ to the sound of rain.", 1, null, null]]}, {"id": "ien", "name": "i — o — i + en", "gi": "ien", "rule": "<b class=\"hl\">i → o → i + en</b>: write — wrote — written. А у hide и bite просто <b class=\"hl\">+ en</b> в 3-й: hide — hid — hidden.", "v": [["write", "wrote", "written", "писать", "I have ___ three emails today.", 2, null, null], ["drive", "drove", "driven", "водить машину", "Dad ___ us to school.", 1, null, null], ["ride", "rode", "ridden", "ездить верхом, на велосипеде", "Have you ever ___ a horse?", 2, null, null], ["rise", "rose", "risen", "подниматься", "The sun ___ at seven o'clock.", 1, null, null], ["hide", "hid", "hidden", "прятать", "Where have you ___ the presents?", 2, null, null], ["bite", "bit", "bitten", "кусать", "A mosquito has ___ me.", 2, null, null]]}, {"id": "c2", "name": "Контрольная", "gi": "", "ctrl": ["ew", "ept", "oen", "ien"], "rule": "Глаголы островов 7–10 вперемешку. Проверь себя!"}, {"id": "vow1", "name": "Меняется гласная", "gi": "a→u", "rule": "Во 2-й и 3-й формах меняется <b class=\"hl\">гласная</b>: sit — sat — sat, win — won — won, find — found — found.", "v": [["find", "found", "found", "находить", "I have ___ my phone!", 2, null, null], ["stand", "stood", "stood", "стоять", "We ___ in the queue for an hour.", 1, null, null], ["understand", "understood", "understood", "понимать", "Have you ___ the rule?", 2, null, null], ["sit", "sat", "sat", "сидеть", "We ___ by the window.", 1, null, null], ["win", "won", "won", "побеждать, выигрывать", "Our team has ___ the cup!", 2, null, null], ["hang", "hung", "hung", "вешать", "She ___ the picture on the wall.", 1, null, null], ["dig", "dug", "dug", "копать", "The dog has ___ a hole in the garden.", 2, null, null]]}, {"id": "eo", "name": "ee → e · e → o", "gi": "e→o", "rule": "Долгий звук /iː/ сокращается: feed — fed — fed. Или <b class=\"hl\">e → o + d</b>: sell — sold, tell — told. Read — read — read, но 2-я и 3-я звучат /red/.", "v": [["tell", "told", "told", "рассказывать", "She ___ me a funny story.", 1, null, null], ["sell", "sold", "sold", "продавать", "We have ___ our old car.", 2, null, null], ["hold", "held", "held", "держать", "He ___ the baby in his arms.", 1, null, null], ["read", "read", "read", "читать (2-я и 3-я звучат /red/)", "I ___ this book last summer.", 1, null, null], ["lead", "led", "led", "вести", "She ___ the team to victory.", 1, null, null], ["feed", "fed", "fed", "кормить", "Have you ___ the cat?", 2, null, null], ["breed", "bred", "bred", "разводить, выращивать", "My uncle has ___ horses for years.", 2, null, null]]}, {"id": "aaa2", "name": "A-A-A · 2", "gi": "AAA", "rule": "Ещё глаголы, у которых все три формы <b class=\"hl\">одинаковые</b>: spread — spread — spread.", "v": [["spread", "spread", "spread", "распространять(ся)", "The news ___ fast.", 1, null, null], ["quit", "quit", "quit", "бросать, увольняться", "He ___ his job last month.", 1, null, null], ["upset", "upset", "upset", "расстраивать", "The news ___ her a lot.", 1, null, null], ["fit", "fit/fitted", "fit/fitted", "подходить по размеру", "These jeans ___ me perfectly last year.", 1, null, null], ["cast", "cast", "cast", "бросать; выбирать актёров", "They have ___ a new actor for the film.", 2, null, null], ["broadcast", "broadcast", "broadcast", "транслировать", "The match was ___ live on TV.", 2, null, null], ["spit", "spat/spit", "spat/spit", "плевать", "The baby ___ out the soup.", 1, null, null], ["knit", "knit/knitted", "knit/knitted", "вязать", "Grandma has ___ me a scarf.", 2, null, null]]}, {"id": "eat", "name": "+ t", "gi": "+t", "rule": "В конце добавляется <b class=\"hl\">t</b>: mean — meant, leave — left. У dream, burn и leap есть и форма на <b class=\"hl\">-ed</b>, в американском английском она главная.", "v": [["leave", "left", "left", "уходить, оставлять", "He ___ his bag on the bus.", 1, null, null], ["mean", "meant", "meant", "значить, иметь в виду", "Sorry, I ___ Tuesday, not Thursday.", 1, null, null], ["dream", "dreamt/dreamed*", "dreamt/dreamed*", "мечтать, видеть сны", "Last night I ___ about the sea.", 1, null, null], ["burn", "burnt/burned*", "burnt/burned*", "жечь, гореть", "I have ___ the toast again!", 2, null, null], ["leap", "leapt/leaped*", "leapt/leaped*", "прыгать, скакать", "The dog ___ over the fence.", 1, null, null]]}, {"id": "c3", "name": "Контрольная", "gi": "", "ctrl": ["vow1", "eo", "aaa2", "eat"], "rule": "Глаголы островов 12–15 вперемешку. Проверь себя!"}, {"id": "vow2", "name": "Гласная · y → id", "gi": "id", "rule": "Снова меняется гласная: shoot — shot, stick — stuck. А <b class=\"hl\">y → id</b>: pay — paid, lay — laid.", "v": [["pay", "paid", "paid", "платить", "Have you ___ for the tickets?", 2, null, null], ["lay", "laid", "laid", "класть, накрывать", "She ___ the baby on the bed.", 1, null, null], ["shoot", "shot", "shot", "стрелять; снимать (кино)", "They ___ the film in Spain.", 1, null, null], ["light", "lit", "lit", "зажигать", "He ___ the candles on the cake.", 1, null, null], ["stick", "stuck", "stuck", "приклеивать", "She ___ a note on the fridge.", 1, null, null], ["strike", "struck", "struck", "ударять", "Lightning ___ the old tree.", 1, null, null]]}, {"id": "en3", "name": "+ en", "gi": "+en", "rule": "3-я форма оканчивается на <b class=\"hl\">-en</b>: shake — shook — shaken, eat — ate — eaten, forget — forgot — forgotten.", "v": [["forget", "forgot", "forgotten", "забывать", "I have ___ his name.", 2, null, null], ["eat", "ate", "eaten", "есть", "Have you ___ breakfast?", 2, null, null], ["fall", "fell", "fallen", "падать", "Leaves have ___ from the trees.", 2, null, null], ["shake", "shook", "shaken", "трясти", "He ___ my hand.", 1, null, null], ["beat", "beat", "beaten", "бить, побеждать", "Our team has ___ them three times.", 2, null, null], ["mistake", "mistook", "mistaken", "ошибаться, принимать за другого", "I ___ him for his brother.", 1, null, null], ["overtake", "overtook", "overtaken", "обгонять", "A red car ___ us on the road.", 1, null, null], ["weave", "wove", "woven", "ткать, плести", "This basket was ___ by hand.", 2, null, null]]}, {"id": "orn", "name": "-orn · -iven", "gi": "orn", "rule": "<b class=\"hl\">-ear → -ore → -orn</b>: wear — wore — worn. И <b class=\"hl\">-ive → -ave → -iven</b>: give — gave — given.", "v": [["give", "gave", "given", "давать", "He ___ me flowers.", 1, null, null], ["wear", "wore", "worn", "носить (одежду)", "She ___ a red dress to the party.", 1, null, null], ["tear", "tore", "torn", "рвать", "I have ___ my jeans.", 2, null, null], ["swear", "swore", "sworn", "клясться", "He ___ to tell the truth.", 1, null, null], ["forgive", "forgave", "forgiven", "прощать", "Have you ___ him?", 2, null, null], ["forbid", "forbade", "forbidden", "запрещать", "Phones are ___ in the exam.", 2, null, null]]}, {"id": "ed", "name": "-ed + -n", "gi": "-ed", "rule": "2-я форма как у правильных глаголов, на <b class=\"hl\">-ed</b>, а 3-я на <b class=\"hl\">-n</b>: show — showed — shown. Для 3-й формы -ed тоже верно.", "v": [["show", "showed", "shown/showed", "показывать", "She has ___ me her photos.", 2, null, null], ["prove", "proved", "proven/proved", "доказывать", "The test has ___ that he was right.", 2, null, null], ["shave", "shaved", "shaven/shaved", "брить(ся)", "He ___ before the interview.", 1, null, null], ["saw", "sawed", "sawn/sawed", "пилить", "Dad ___ the old tree into pieces.", 1, null, null]]}, {"id": "misc", "name": "Без шаблона", "gi": "?", "rule": "Общего рисунка нет, запоминаем каждый. Осторожно: <b class=\"hl\">lie — lay — lain</b> (лежать) и <b class=\"hl\">lie — lied — lied</b> (лгать).", "v": [["hear", "heard", "heard", "слышать", "Have you ___ the news?", 2, null, null], ["become", "became", "become", "становиться", "She ___ a doctor in 2020.", 1, null, null], ["overcome", "overcame", "overcome", "преодолевать", "He has ___ his fear of flying.", 2, null, null], ["lie", "lay", "lain", "лежать", "The cat has ___ in the sun all day.", 2, null, null], ["lie", "lied", "lied", "лгать", "He ___ to his parents.", 1, null, "lie2"], ["slide", "slid", "slid", "скользить", "The kids ___ down the hill.", 1, null, null], ["dive", "dived/dove*", "dived", "нырять", "He ___ into the pool.", 1, null, null]]}, {"id": "c4", "name": "Финальная", "gi": "", "ctrl": ["vow2", "en3", "orn", "ed", "misc"], "rule": "Глаголы островов 17–21 вперемешку. Последний остров!"}];
+const FREQ=["be", "have", "do", "say", "go", "get", "make", "know", "take", "see", "come", "think", "give", "find", "tell", "become", "leave", "feel", "put", "bring", "begin", "keep", "hold", "write", "stand", "hear", "let", "mean", "set", "meet", "run", "pay", "sit", "speak", "lie", "lay", "lead", "read", "grow", "lose", "fall", "send", "build", "understand", "draw", "break", "spend", "cut", "win", "buy", "wear", "choose", "hit", "fight", "throw", "catch", "sell", "shoot", "drive", "teach", "forget", "eat", "show", "fly", "sleep", "hurt", "cost", "hang", "shut", "sing", "drink", "ride", "rise", "wake", "steal", "swim", "seek", "strike", "prove", "light", "ring", "bite", "lend", "beat", "hide", "dig", "stick", "spread", "blow", "dream", "shake", "sink", "burn", "quit", "bend", "feed", "freeze", "tear", "forgive", "sweep", "swear", "upset", "fit", "cast", "broadcast", "withdraw", "overcome", "mistake", "overtake", "slide", "dive", "weep", "creep", "leap", "shrink", "breed", "knit", "spit", "forbid", "awake", "weave", "shave", "saw", "lie2"];
+const VB={};ISL.forEach(is=>is.v&&is.v.forEach(a=>{const k=a[7]||a[0],us=[];const cl=x=>x.split('/').map(w=>{if(w.endsWith('*')){w=w.slice(0,-1);us.push(w)}return w}).join('/');VB[k]={v:[a[0],cl(a[1]),cl(a[2])],ru:a[3],s:a[4],f:a[5],ans:a[6],isl:is.id,us,rank:FREQ.indexOf(k)+1}}));
+ISL.forEach(is=>{if(is.ctrl)is.v=null;is.verbs=is.ctrl?is.ctrl.flatMap(id=>{const x=ISL.find(y=>y.id===id);return x.v.map(a=>a[7]||a[0])}):is.v.map(a=>a[7]||a[0])});
 const ALL=FREQ.filter(k=>VB[k]);
+const fm=(k,i)=>VB[k].v[i].split('/').map(w=>w+(VB[k].us.includes(w)?'<sup class="us">US</sup>':'')).join(' / ');
+const sa=v=>sa(v).split('/')[0];
 
 /* ===== STATE ===== */
 const U=(new URLSearchParams(location.search).get('u')||'').trim();
@@ -344,7 +287,7 @@ const I=(id,c='')=>`<svg class="${c}"><use href="#${id}"/></svg>`;
 const shuf=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
 const pick=(a,n)=>shuf(a).slice(0,n);
 const esc=s=>s.replace(/'/g,"\\'");
-function say(t,slow){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace('/',', '));u.lang='en-US';u.rate=slow?.55:.85;speechSynthesis.speak(u)}catch(e){}}
+function say(t,slow,el){try{speechSynthesis.cancel();document.querySelectorAll('.playing').forEach(x=>x.classList.remove('playing'));const u=new SpeechSynthesisUtterance(t.replace(/\//g,', '));u.lang='en-US';u.rate=slow?.55:.85;if(el){el.classList.add('playing');const off=()=>el.classList.remove('playing');u.onend=u.onerror=off;setTimeout(off,Math.max(1500,t.length*160))}speechSynthesis.speak(u)}catch(e){}}
 let AC;function chime(big){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const n=big?[1046.5,1318.5,1568,2093]:[1318.5,1760];
  n.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+i*.09;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+.9);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+1)})}catch(e){}}
 const st=k=>P.S[k]||(P.S[k]={s:0,last:'',due:'',err:0,seen:0});
@@ -358,7 +301,7 @@ const unlocked=i=>i===0||starsOf(ISL[i-1].id)>=2;
 const streak=()=>{let n=0;for(let d=0;;d--){if(P.act[day(d)])n++;else if(d<0||n)break;if(d<-400)break}return n};
 const alts=s=>s.toLowerCase().split('/');
 const lev=(a,b)=>{const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]};
-function judge(inp,target){inp=inp.trim().toLowerCase();const t=alts(target);if(t.includes(inp)||inp===target.toLowerCase())return 2;if(t.some(x=>x.length>4&&lev(inp,x)<=1))return 1;return 0}
+function judge(inp,target){const t=alts(target),parts=inp.toLowerCase().replace(/[’']/g,'').replace(/\b(or|and|или)\b/g,' ').split(/[\s,\/;|]+/).filter(Boolean);if(!parts.length)return 0;const sc=p=>t.includes(p)?2:t.some(x=>x.length>4&&lev(p,x)<=1)?1:0;const r=parts.map(sc);return r.includes(0)?0:Math.min(...r)}
 function wrongs(k,idx){const v=VB[k].v,t=v[idx].split('/')[0],b=v[0];
  const reg=b.endsWith('e')?b+'d':b.endsWith('y')&&!/[aeiou]y$/.test(b)?b.slice(0,-1)+'ied':b+'ed';
  const mut=[t.replace('ou','au'),t.replace('au','ou'),t.replace(/a/,'u'),t.replace(/u/,'a'),t.replace(/o/,'a'),t+'ed',t.replace(/en$/,'ed'),b+'en'];
@@ -369,27 +312,26 @@ const NAME=U?U[0].toUpperCase()+U.slice(1):'';
 /* ===== NAV ===== */
 let TAB='path';
 function tabs(on){$('#tabs').innerHTML=on?`<div class="tabs">${[['path','Путь'],['verbs','Глаголы'],['games','Игры'],['cards','Карточки'],['me','Я']].map(([k,t])=>`<button class="tab ${k===on?'on':''}" onclick="go('${k}')">${I('t-'+(k==='verbs'?'list':k==='games'?'game':k))}${t}</button>`).join('')}</div>`:''}
-function go(t){TAB=t;speechSynthesis.cancel();scr.scrollTop=0;scr.className='';({path:home,verbs:verbs,games:games,cards:cards,me:me})[t]();tabs(t)}
+function go(t){TAB=t;if(t!=='cards')CM='home';speechSynthesis.cancel();scr.scrollTop=0;scr.className='';({path:home,verbs:verbs,games:games,cards:cards,me:me})[t]();tabs(t)}
 const cl=(x,y,w,o=.85)=>`<svg class="cloud" style="left:${x}px;top:${y}px;width:${w}px;opacity:${o}"><use href="#cloud"/></svg>`;
 const starRow=(n,c='')=>`<div class="stars ${c}">${[1,2,3].map(i=>I('star',i<=n?'on':'')).join('')}</div>`;
 
 /* ===== HOME / PATH ===== */
 function home(){
  const n=ISL.length,H=104,W=scr.clientWidth-36,xs=[.5,.3,.5,.7];
- const pos=ISL.map((is,i)=>({x:W*xs[i%4],y:(n-1-i)*H+50}));
+ const pos=ISL.map((is,i)=>({x:W*xs[i%4],y:i*H+50}));
  let curI=ISL.findIndex((is,i)=>unlocked(i)&&starsOf(is.id)<3);if(curI<0)curI=n-1;
  const nodes=ISL.map((is,i)=>{const s=starsOf(is.id),ok=unlocked(i),p=pos[i];
   const cls=!ok?'lock':s===3?'done':i===curI?'cur':'part';
   const inner=!ok?I('lock'):s===3?I('check'):is.ctrl?I('crown'):(i+1);
-  const right=p.x<W*.55;const lab=is.ctrl?'вперемешку':is.verbs.slice(0,2).join(' · ');
+  const right=p.x<W*.55;const lab=is.ctrl?'вперемешку':is.verbs.slice(0,2).map(k=>VB[k].v[0]).join(' · ');
   return `<button class="node ${cls} ${is.ctrl?'ctrl':''}" style="left:${p.x}px;top:${p.y}px" onclick="${ok?`island(${i})`:`toast('Сначала собери 2 звезды на прошлом острове')`}">${inner}</button>
   <div class="lbl" style="top:${p.y}px;${right?`left:${p.x+44}px`:`right:${W-p.x+44}px;text-align:right`}"><b>${is.name}</b>${lab}${ok?starRow(s):''}</div>`}).join('');
  const dl=due().length,learned=ALL.filter(k=>status(k)===3).length;
- scr.innerHTML=`<div class="brand"><div class="logo"><span>V1·V2</span></div><div><b>Irregular <i>Verbs</i></b><small>Тренажёр неправильных глаголов</small></div></div><div class="row sp" style="margin-bottom:8px;flex:none"><div><div class="hi">${NAME?'Hi, '+NAME:'Hi!'}</div><div class="sub">${learned} из ${ALL.length} глаголов выучено</div></div><span class="pill">${I('flame')}${streak()} ${plural(streak(),'день','дня','дней')}</span></div>
+ scr.innerHTML=`<div class="brand"><div class="bt">Irregular <span>Verbs</span></div><div class="bs">Тренажёр неправильных глаголов</div></div><div class="row sp" style="margin-bottom:8px;flex:none"><div><div class="hi">${NAME?'Hi, '+NAME:'Hi!'}</div><div class="sub">${learned} из ${ALL.length} глаголов выучено</div></div><span class="pill">${I('flame')}${streak()} ${plural(streak(),'день','дня','дней')}</span></div>
  ${dl?`<button class="repeat" onclick="startReview()"><div><b>Повторить: ${dl} ${plural(dl,'глагол','глагола','глаголов')}</b><small>Ошибки и то, что давно не встречалось</small></div><span class="go">${I('play')}</span></button>`:''}
  <div class="map" id="map" style="height:${n*H+20}px">${cl(W-60,H*1.3,90)}${cl(-30,H*4.2,110,.7)}${cl(W-50,H*6.6,80)}${cl(-20,H*8.6,90,.75)}
  <svg class="trail"><polyline points="${pos.map(p=>p.x+','+p.y).join(' ')}"/></svg>${nodes}</div>`;
- setTimeout(()=>{scr.scrollTop=Math.max(0,pos[curI].y-scr.clientHeight/2+80)},0);
 }
 function plural(n,a,b,c){n=Math.abs(n)%100;const m=n%10;if(n>10&&n<20)return c;if(m>1&&m<5)return b;if(m===1)return a;return c}
 function toast(t){const d=document.createElement('div');d.textContent=t;d.style.cssText='position:absolute;left:18px;right:18px;top:18px;background:#23324D;color:#fff;border-radius:14px;padding:11px 14px;font-weight:700;font-size:13.5px;z-index:30;text-align:center';$('.phone').appendChild(d);setTimeout(()=>d.remove(),2200)}
@@ -410,13 +352,15 @@ function island(i){CI=i;tabs('');scr.scrollTop=0;speechSynthesis.cancel();const 
  <div class="small" style="margin:10px 0 6px">Глаголы острова · нажми, чтобы послушать</div>
  <div class="card" style="padding:2px 12px">${is.verbs.map(k=>vrow(k,0,1)).join('')}</div>`;
 }
-function vrow(k,num,hear){const v=VB[k];return `<button class="vrow ${num?'n':''}" onclick="${hear?`say('${v.v.join(', ')}')`:`verbSheet('${k}')`}">${num?`<span class="nn">${v.rank}</span>`:''}<span>${v.v[0]}</span><span>${v.v[1]}</span><span>${v.v[2]}</span><i class="dot d${status(k)}"></i></button>`}
+function vrow(k,num,hear){const v=VB[k];return `<button class="vrow ${num?'n':''}" onclick="${hear?`say('${v.v.join(', ')}')`:`verbSheet('${k}')`}">${num?`<span class="nn">${v.rank}</span>`:''}<span>${fm(k,0)}</span><span>${fm(k,1)}</span><span>${fm(k,2)}</span><i class="dot d${status(k)}"></i></button>`}
 
 /* ===== SESSIONS ===== */
 let SS=null;
+/* набор глаголов без одинаково выглядящих карточек (lie/lay, saw/see) */
+function uniq(list,n){const out=[],seen=new Set();for(const k of shuf(list)){const w=[VB[k].v[0],VB[k].v[1]];if(w.some(x=>seen.has(x)))continue;w.forEach(x=>seen.add(x));out.push(k);if(out.length>=n)break}return out}
 function buildPart(is,n){const vs=is.ctrl?pick(is.verbs,8):is.verbs.slice(),q=[];
  if(n===1){if(!is.ctrl)vs.forEach(k=>q.push({t:'intro',k}));shuf(vs).forEach(k=>q.push({t:'choose',k}));pick(vs,Math.ceil(vs.length/2)).forEach(k=>q.push({t:'tiles',k}))}
- if(n===2){shuf(vs).forEach(k=>q.push({t:'hear',k}));q.push({t:'match',ks:pick(vs,Math.min(6,vs.length))})}
+ if(n===2){shuf(vs).forEach(k=>q.push({t:'hear',k}));q.push({t:'match',ks:uniq(vs,Math.min(6,vs.length))})}
  if(n===3){shuf(vs).forEach(k=>q.push({t:'write',k}));shuf(vs).forEach(k=>q.push({t:'sent',k}))}
  return q}
 function startPart(n){const is=ISL[CI],key=is.id+'_'+n;let pr=P.prog[key];
@@ -424,7 +368,7 @@ function startPart(n){const is=ISL[CI],key=is.id+'_'+n;let pr=P.prog[key];
  if(!is.ctrl&&n===1&&pr.i===0)return rule(n);
  SS={kind:'part',n,key};render()}
 function rule(n){const is=ISL[CI];tabs('');
- const rows=is.verbs.map(k=>{const v=VB[k].v;return `<div>${v[0]}</div><div>${v[1]}</div><div>${v[2]}</div>`}).join('');
+ const rows=is.verbs.map(k=>`<div>${fm(k,0)}</div><div>${fm(k,1)}</div><div>${fm(k,2)}</div>`).join('');
  scr.innerHTML=`<div class="qtop"><button class="back" onclick="island(CI)">${I('x')}</button><div class="bar"><i style="width:2%"></i></div></div>
  <div class="small">Запомни рисунок</div><div class="F" style="font-size:22px;line-height:1.25;margin:6px 0 12px">${is.rule}</div>
  <div class="card"><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;font-weight:800;font-size:14.5px"><div class="small">V1</div><div class="small">V2</div><div class="small">V3</div>${rows}</div></div>
@@ -438,24 +382,26 @@ function next(){const s=sess();s.i++;save();render()}
 function fail(task){const s=sess();s.q.push(Object.assign({},task));save()}
 function head(){const s=sess();return `<div class="qtop"><button class="back" onclick="closeS()">${I('x')}</button><div class="bar"><i style="width:${Math.round(s.i/s.q.length*100)}%"></i></div><span class="sub">${s.i+1}/${s.q.length}</span></div>`}
 function render(){const s=sess();scr.scrollTop=0;if(s.i>=s.q.length)return finish();const t=s.q[s.i];({intro,choose,tiles,hear,match,write,sent})[t.t](t)}
-const formsHTML=(k,hi)=>{const v=VB[k].v;return `<div class="forms3">${[0,1,2].map(i=>`<button class="fbox ${i===hi?'hit':''}" onclick="say('${v[i]}')"><small>V${i+1}</small><b>${v[i]}</b></button>`).join('')}</div>`};
+const formsHTML=(k,hi)=>{const v=VB[k].v;return `<div class="forms3">${[0,1,2].map(i=>`<button class="fbox ${i===hi?'hit':''}" onclick="say('${v[i]}',0,this)"><small>V${i+1}</small><b>${fm(k,i)}</b></button>`).join('')}</div>`};
 function feedback(ok,k,hi,msg){scr.insertAdjacentHTML('beforeend',`<div class="fb ${ok?'ok':'bad'}"><b>${ok?'Верно!':'Почти!'}</b><p>${msg||''}</p>${formsHTML(k,hi)}<button class="btn ${ok?'':'c'}" onclick="next()">Дальше</button></div>`);setTimeout(()=>scr.scrollTop=scr.scrollHeight,30)}
 
-function intro(t){const v=VB[t.k],full=v.s.replace('___',`<b class="hl">${v.ans||v.v[v.f]}</b>`);
+function intro(t){const v=VB[t.k],K=t.k,full=v.s.replace('___',`<b class="hl">${sa(v)}</b>`);
  scr.innerHTML=`${head()}<div class="introc"><div class="big">${v.v[0]}</div><div class="sub" style="margin-top:6px">${v.ru}</div>
- <div class="f3">${[0,1,2].map(i=>`<button onclick="say('${v.v[i]}')"><small>V${i+1}</small>${v.v[i]}<span class="spk s">${I('snd')}</span></button>`).join('')}</div>
+ <div class="f3">${[0,1,2].map(i=>`<button onclick="say('${v.v[i]}',0,this)"><small>V${i+1}</small><span>${fm(K,i)}</span><span class="spk s">${I('snd')}</span></button>`).join('')}</div>
  <div class="ex">${full}</div></div><button class="btn mt" style="margin-top:16px" onclick="next()">Дальше</button>`;
- setTimeout(()=>say(v.v.join(', ')),250)}
+}
 
-function choose(t){const v=VB[t.k],h=t.h||(t.h=1+Math.floor(Math.random()*2)),opts=shuf([v.v[h].split('/')[0],...wrongs(t.k,h)]);
+function choose(t){const v=VB[t.k],h=t.h||(t.h=1+Math.floor(Math.random()*2));if(!t.o)t.o=shuf([v.v[h],...wrongs(t.k,h)]);
  scr.innerHTML=`${head()}<div class="small">Какая форма пропущена?</div>
- <div class="forms3">${[0,1,2].map(i=>i===h?`<div class="fbox q" id="hid"><small>V${i+1}</small><b>?</b></div>`:`<button class="fbox" onclick="say('${v.v[i]}')"><small>V${i+1}</small><b>${v.v[i]}</b></button>`).join('')}</div>
- ${opts.map(o=>`<button class="opt" onclick="pickC(this,'${o}')">${o}</button>`).join('')}`;
- setTimeout(()=>say(v.v[0]),250)}
-function pickC(b,o){const s=sess(),t=s.q[s.i],v=VB[t.k],ok=alts(v.v[t.h]).includes(o);
- document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(alts(v.v[t.h]).includes(x.textContent))x.classList.add('ok')});
- if(!ok)b.classList.add('bad');const hid=$('#hid');hid.className='fbox hit';hid.querySelector('b').textContent=v.v[t.h];
- say(v.v[t.h]);mark(t.k,ok);if(!ok)fail(t);feedback(ok,t.k,t.h,ok?'':'Этот глагол ещё встретится в конце.')}
+ <div class="forms3">${[0,1,2].map(i=>i===h?`<div class="fbox q" id="hid"><small>V${i+1}</small><b>?</b></div>`:`<button class="fbox" onclick="say('${v.v[i]}',0,this)"><small>V${i+1}</small><b>${fm(t.k,i)}</b></button>`).join('')}</div>
+ ${t.o.map((o,i)=>`<button class="opt" data-i="${i}" onclick="selO(this)">${o.replace(/\//g,' / ')}</button>`).join('')}
+ <div id="res"></div><button class="btn mt" id="chk" disabled onclick="checkC()">Проверить</button>`}
+let SEL=-1;
+function selO(b){document.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');SEL=+b.dataset.i;$('#chk').disabled=false}
+function checkC(){const s=sess(),t=s.q[s.i],v=VB[t.k];if(SEL<0)return;const o=t.o[SEL],ok=o===v.v[t.h];
+ document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;x.classList.remove('sel');if(t.o[+x.dataset.i]===v.v[t.h])x.classList.add('ok')});
+ if(!ok)document.querySelector(`.opt[data-i="${SEL}"]`).classList.add('bad');SEL=-1;const hid=$('#hid');hid.className='fbox hit';hid.querySelector('b').innerHTML=fm(t.k,t.h);
+ $('#chk').remove();mark(t.k,ok);if(!ok)fail(t);feedback(ok,t.k,t.h,ok?'':'Этот глагол ещё встретится в конце.')}
 
 let TL;
 function tiles(t){const v=VB[t.k];TL={k:t.k,f:[]};const w=[...wrongs(t.k,1),...wrongs(t.k,2)];
@@ -463,43 +409,44 @@ function tiles(t){const v=VB[t.k];TL={k:t.k,f:[]};const w=[...wrongs(t.k,1),...w
  scr.innerHTML=`${head()}<div class="small">Собери 3 формы</div>
  <div class="slots"><div class="slot f">${v.v[0]}</div><div class="slot" id="s1">V2</div><div class="slot" id="s2">V3</div></div>
  <div class="tiles">${pool.map((w,i)=>`<button class="tile" onclick="pickT(this,'${w}')">${w}</button>`).join('')}</div>
- <button class="btn ghost mt" style="margin-top:22px" onclick="tiles(sess().q[sess().i])">Сбросить</button>`;
- setTimeout(()=>say(v.v[0]),250)}
-function pickT(b,w){if(TL.f.length>=2)return;TL.f.push(w);b.classList.add('used');const sl=$('#s'+TL.f.length);sl.textContent=w;sl.className='slot g';say(w);
- if(TL.f.length===2){const s=sess(),t=s.q[s.i],v=VB[t.k],ok=alts(v.v[1]).includes(TL.f[0])&&alts(v.v[2]).includes(TL.f[1]);
-  mark(t.k,ok);if(!ok)fail(t);setTimeout(()=>feedback(ok,t.k,-1,ok?'':'Правильно: '+v.v.join(' — ')),350)}}
+ <div id="res"></div><button class="btn mt" id="chk" style="margin-top:22px" disabled onclick="checkT()">Проверить</button><button class="btn ghost" style="margin-top:12px" onclick="tiles(sess().q[sess().i])">Сбросить</button>`}
+function pickT(b,w){if(TL.f.length>=2)return;TL.f.push(w);b.classList.add('used');const sl=$('#s'+TL.f.length);sl.textContent=w;sl.className='slot g';if(TL.f.length===2)$('#chk').disabled=false}
+function checkT(){if(TL.f.length<2)return;const s=sess(),t=s.q[s.i],v=VB[t.k],ok=v.v[1]===TL.f[0]&&v.v[2]===TL.f[1];
+ document.querySelectorAll('.tile').forEach(x=>x.disabled=true);$('#chk').remove();document.querySelectorAll('.btn.ghost').forEach(x=>x.remove());
+ mark(t.k,ok);if(!ok)fail(t);feedback(ok,t.k,-1,ok?'':'Правильно: '+v.v.join(' — '))}
 
 function hear(t){const v=VB[t.k];const f=t.f||(t.f=1+Math.floor(Math.random()*2));const word=v.v[f].split('/')[0];
- if(!t.o){const others=ISL.find(x=>x.id===v.isl).verbs.concat(ALL).flatMap(k=>VB[k].v.slice(1)).flatMap(x=>x.split('/')).filter(x=>x!==word);t.o=shuf([word,...pick([...new Set(others.slice(0,30))],2)])}
+ if(!t.o||t.o.length<3){const others=ISL.find(x=>x.id===v.isl).verbs.concat(ALL).flatMap(k=>VB[k].v.slice(1)).flatMap(x=>x.split('/')).filter(x=>x!==word);t.o=shuf([word,...pick([...new Set(others.slice(0,30))],2)])}
  scr.innerHTML=`${head()}<div class="small" style="text-align:center">Какое слово прозвучало?</div>
- <button class="play" onclick="say('${word}')">${I('play')}</button>
- <div class="slow"><button onclick="say('${word}')">${I('replay')}Ещё раз</button><button onclick="say('${word}',1)">${I('turtle')}Медленно</button></div>
- <div class="three">${t.o.map(o=>`<button class="opt" onclick="pickH(this,'${o}','${word}')">${o}</button>`).join('')}</div>`;
- setTimeout(()=>say(word),300)}
-function pickH(b,o,w){const s=sess(),t=s.q[s.i],ok=o===w;document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.textContent===w)x.classList.add('ok')});
- if(!ok)b.classList.add('bad');mark(t.k,ok);if(!ok)fail(t);feedback(ok,t.k,t.f,ok?'':'Прозвучало: '+w)}
+ <button class="play" onclick="say('${word}',0,this)">${I('play')}</button>
+ <div class="slow"><button onclick="say('${word}',0,this)">${I('replay')}Ещё раз</button><button onclick="say('${word}',1)">${I('turtle')}Медленно</button></div>
+ <div class="three">${t.o.map((o,i)=>`<button class="opt" data-i="${i}" onclick="selO(this)">${o}</button>`).join('')}</div>
+ <div id="res"></div><button class="btn mt" id="chk" disabled onclick="checkH('${word}')">Проверить</button>`}
+function checkH(w){const s=sess(),t=s.q[s.i];if(SEL<0)return;const ok=t.o[SEL]===w;
+ document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;x.classList.remove('sel');if(x.textContent===w)x.classList.add('ok')});
+ if(!ok)document.querySelector(`.opt[data-i="${SEL}"]`).classList.add('bad');SEL=-1;$('#chk').remove();mark(t.k,ok);if(!ok)fail(t);feedback(ok,t.k,t.f,ok?'':'Прозвучало: '+w)}
 
 let MS;
 function match(t){MS={sel:null,left:t.ks.length,bad:0};const R=shuf(t.ks);
  scr.innerHTML=`${head()}<div class="small">Нажми на звук и найди его вторую форму</div>
  <div class="cols"><div>${t.ks.map(k=>`<button class="mt2" data-k="${k}" onclick="mL(this)">${I('snd')}</button>`).join('')}</div>
- <div>${R.map(k=>`<button class="mt2" data-w="${k}" onclick="mR(this)">${VB[k].v[1]}</button>`).join('')}</div></div>`}
-function mL(b){document.querySelectorAll('[data-k]').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');MS.sel=b;say(b.dataset.k)}
+ <div>${R.map(k=>`<button class="mt2" data-w="${k}" onclick="mR(this)">${fm(k,1)}</button>`).join('')}</div></div>`}
+function mL(b){document.querySelectorAll('[data-k]').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');MS.sel=b;say(VB[b.dataset.k].v[0])}
 function mR(b){if(!MS.sel){b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);toast('Сначала нажми на звук слева');return}
- const k=MS.sel.dataset.k;if(b.dataset.w===k){say(VB[k].v[1]);MS.sel.classList.add('done');b.classList.add('done');MS.sel=null;mark(k,true);
+ const k=MS.sel.dataset.k;if(VB[b.dataset.w].v[1]===VB[k].v[1]){MS.sel.classList.add('done');b.classList.add('done');MS.sel=null;mark(k,true);
   if(!--MS.left){chime();setTimeout(next,600)}}
  else{b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);mark(k,false)}}
 
 function write(t){const v=VB[t.k],f=t.f||(t.f=1+Math.floor(Math.random()*2));
  scr.innerHTML=`${head()}<div class="small">Напиши форму</div>
- <div class="row" style="margin:12px 0 4px"><div class="big">${v.v[0]}</div><button class="spk" onclick="say('${v.v[0]}')">${I('snd')}</button></div>
+ <div class="row" style="margin:12px 0 4px"><div class="big">${v.v[0]}</div><button class="spk" onclick="say('${v.v[0]}',0,this)">${I('snd')}</button></div>
  <div style="font-weight:800;color:var(--muted)">нужна форма <span class="hl">V${f+1}</span> · ${v.ru}</div>
  <input class="inp" id="inp" placeholder="V${f+1}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" onkeydown="if(event.key==='Enter')checkW()">
  <div id="res"></div><button class="btn mt" id="chk" onclick="checkW()">Check</button>`;
- setTimeout(()=>{$('#inp').focus();say(v.v[0])},200)}
+ setTimeout(()=>$('#inp').focus(),200)}
 function checkW(){const s=sess(),t=s.q[s.i],v=VB[t.k],inp=$('#inp');if(inp.disabled)return next();const a=inp.value;if(!a.trim())return;
- const j=judge(a,v.v[t.f]);inp.disabled=true;mark(t.k,!!j);if(!j)fail(t);say(v.v[t.f]);
- $('#res').innerHTML=`<div class="fb ${j?'ok':'bad'}" style="position:static;margin:0 0 14px;border-radius:18px"><b>${j===2?'Верно!':j?'Верно, но с опечаткой':'Почти!'}</b><p>${j===2?'':j?'Правильно пишется: '+v.v[t.f]:'Правильно: '+v.v[t.f]+'. Ещё встретится в конце.'}</p>${formsHTML(t.k,t.f)}</div>`;
+ const j=judge(a,v.v[t.f]);inp.disabled=true;mark(t.k,!!j);if(!j)fail(t);
+ $('#res').innerHTML=`<div class="fb ${j?'ok':'bad'}" style="position:static;margin:0 0 14px;border-radius:18px"><b>${j===2?'Верно!':j?'Верно, но с опечаткой':'Почти!'}</b><p>${j===2?'':j?'Правильно пишется: '+v.v[t.f].replace(/\//g,' / '):'Правильно: '+v.v[t.f].replace(/\//g,' / ')+'. Ещё встретится в конце.'}</p>${formsHTML(t.k,t.f)}</div>`;
  const b=$('#chk');b.textContent='Дальше';b.onclick=next}
 
 function sent(t){const v=VB[t.k];
@@ -511,7 +458,7 @@ function sent(t){const v=VB[t.k];
  setTimeout(()=>$('#inp').focus(),200)}
 function checkS(){const s=sess(),t=s.q[s.i],v=VB[t.k],inp=$('#inp');if(inp.disabled)return next();const a=inp.value;if(!a.trim())return;
  const target=v.ans||v.v[v.f],j=judge(a,target)||(v.ans?judge(a,v.v[v.f]):0);inp.disabled=true;mark(t.k,!!j);if(!j)fail(t);
- $('#bl').textContent=target;say(v.s.replace('___',target));
+ $('#bl').textContent=sa(v);
  $('#res').innerHTML=`<div class="fb ${j?'ok':'bad'}" style="position:static;margin:0 0 14px;border-radius:18px"><b>${j===2?'Верно!':j?'Верно, но с опечаткой':'Почти!'}</b><p>${j===2?'':j?'Правильно пишется: '+target:'Правильно: '+target+'. Ещё встретится в конце.'}</p>${formsHTML(t.k,v.f)}</div>`;
  const b=$('#chk');b.textContent='Дальше';b.onclick=next}
 
@@ -531,7 +478,7 @@ function finish(){const sp=Array.from({length:12},(_,i)=>{const a=i/12*6.28;retu
 /* ===== VERBS TAB ===== */
 let VM='freq',VQ='',VL=0,OPEN={};
 function verbs(){const q=VQ.toLowerCase();const hit=k=>!q||VB[k].v.join(' ').toLowerCase().includes(q)||VB[k].ru.includes(q);
- const lv=[[1,56],[1,20],[21,40],[41,56]][VL];
+ const N=ALL.length,lv=[[1,N],[1,40],[41,90],[91,N]][VL];
  let body;
  if(VM==='freq'){const list=ALL.filter(k=>hit(k)&&VB[k].rank>=lv[0]&&VB[k].rank<=lv[1]);
   body=`<div class="chips">${['Все '+ALL.length,'Beginner','Elementary','Intermediate'].map((t,i)=>`<button class="chip ${i===VL?'on':''}" onclick="VL=${i};verbs()">${t}</button>`).join('')}</div>
@@ -544,16 +491,16 @@ function verbs(){const q=VQ.toLowerCase();const hit=k=>!q||VB[k].v.join(' ').toL
  <div class="search">${I('search')}<input id="vq" placeholder="Найти глагол или перевод" value="${VQ}" oninput="VQ=this.value;verbs();const e=$('#vq');e.focus();e.setSelectionRange(e.value.length,e.value.length)"></div>
  ${body}<div class="legend"><span><i class="dot d3"></i>знаю</span><span><i class="dot d2"></i>учу</span><span><i class="dot d1"></i>ошибаюсь</span><span><i class="dot d0"></i>впереди</span></div>`}
 function verbSheet(k){const v=VB[k],is=ISL.find(x=>x.id===v.isl),stt=['впереди','ошибаюсь','учу','знаю'][status(k)];
- const o=document.createElement('div');o.className='over';o.onclick=e=>{if(e.target===o)o.remove()};
+ const K=k,o=document.createElement('div');o.className='over';o.onclick=e=>{if(e.target===o)o.remove()};
  o.innerHTML=`<div class="sheet"><div class="grab"></div><div class="row sp" style="align-items:flex-start"><div><div class="big" style="font-size:40px">${v.v[0]}</div><div class="sub" style="margin-top:4px">${v.ru}</div></div><span class="chip">${stt}</span></div>
- <div class="f3">${[0,1,2].map(i=>`<button onclick="say('${v.v[i]}')"><small>V${i+1}</small>${v.v[i]}<span class="spk s">${I('snd')}</span></button>`).join('')}</div>
- <div class="ex">${v.s.replace('___',`<b class="hl">${v.ans||v.v[v.f]}</b>`)}</div>
+ <div class="f3">${[0,1,2].map(i=>`<button onclick="say('${v.v[i]}',0,this)"><small>V${i+1}</small><span>${fm(K,i)}</span><span class="spk s">${I('snd')}</span></button>`).join('')}</div>
+ <div class="ex">${v.s.replace('___',`<b class="hl">${sa(v)}</b>`)}</div>
  <div class="row sp" style="font-size:12.5px;font-weight:800;color:var(--muted);margin:14px 0"><span>Группа: <span class="hl">${is.name}</span></span><span>#${v.rank} по частоте</span></div>
  <button class="btn ghost" onclick="this.closest('.over').remove()">Закрыть</button></div>`;
- $('.phone').appendChild(o);say(v.v.join(', '))}
+ $('.phone').appendChild(o)}
 
 /* ===== GAMES ===== */
-const pool=()=>{const s=ALL.filter(k=>P.S[k]&&P.S[k].seen);return s.length>=6?s:ISL[0].verbs.concat(ISL[1].verbs)};
+const pool=()=>{const s=ALL.filter(k=>P.S[k]&&P.S[k].seen);return s.length>=12?s:[...new Set(s.concat(ISL[0].verbs,ISL[1].verbs))]};
 let GT;
 function games(){clearInterval(GT);const seen=ALL.filter(k=>P.S[k]&&P.S[k].seen).length;
  scr.innerHTML=`<div class="hi">Игры</div><div class="sub" style="margin-bottom:12px">${seen>=6?seen+' пройденных глаголов':'Пока играем глаголами первых островов'}</div>
@@ -574,37 +521,64 @@ function g60(){tabs('');G={left:60,score:0,miss:[],k:null};clearInterval(GT);
  <button class="btn ghost mt" onclick="g60n(1)">Пропустить</button>`;
  g60n();setTimeout(()=>$('#inp').focus(),100);
  GT=setInterval(()=>{G.left--;$('#gt').textContent=G.left;$('#rg').setAttribute('stroke-dashoffset',301.6*(1-G.left/60));if(G.left<=0){clearInterval(GT);g60end()}},1000)}
-function g60n(skip){if(skip&&G.k)G.miss.push(G.k);const p=pool();let k;do{k=p[Math.floor(Math.random()*p.length)]}while(k===G.k&&p.length>1);G.k=k;$('#gw').textContent=k;const i=$('#inp');i.value='';i.focus()}
+function g60n(skip){if(skip&&G.k)G.miss.push(G.k);if(!G.deck||!G.deck.length)G.deck=shuf(pool()).filter(k=>k!==G.k);const k=G.deck.pop();G.k=k;$('#gw').textContent=VB[k].v[0];const i=$('#inp');i.value='';i.focus()}
 function g60c(){const i=$('#inp'),v=VB[G.k];if(!i.value.trim())return;if(judge(i.value,v.v[1])){G.score++;$('#gs').textContent=G.score;$('#gm').textContent='';g60n()}
- else{i.classList.add('shake');setTimeout(()=>i.classList.remove('shake'),400);$('#gm').innerHTML='Правильно: <b class="hl">'+v.v[1]+'</b>';G.miss.push(G.k);mark(G.k,false);setTimeout(g60n,900)}}
+ else{i.classList.add('shake');setTimeout(()=>i.classList.remove('shake'),400);$('#gm').innerHTML='Правильно: <b class="hl">'+fm(G.k,1)+'</b>';G.miss.push(G.k);mark(G.k,false);setTimeout(g60n,900)}}
 function g60end(){const rec=G.score>(P.rec60||0);if(rec){P.rec60=G.score;save()}chime(rec);
  const m=[...new Set(G.miss)];
  scr.innerHTML=`<div style="text-align:center;margin-top:30px">${I('star','bigstar')}<div class="F" style="font-size:28px">${rec?'Новый рекорд!':'Время вышло!'}</div><div class="sub" style="font-size:15px;margin:6px 0 20px">Ты написал(а) <b class="hl">${G.score}</b> ${plural(G.score,'форму','формы','форм')}</div></div>
  ${m.length?`<div class="small" style="margin-bottom:6px">Стоит повторить</div><div class="card" style="padding:2px 12px;margin-bottom:16px">${m.map(k=>vrow(k,0,1)).join('')}</div>`:''}
  <button class="btn mt" onclick="g60()">Ещё раз</button><button class="btn ghost" style="margin-top:12px" onclick="go('games')">К играм</button>`}
 let PR;
-function gPairs(){tabs('');const ks=pick(pool(),6);PR={open:[],found:0,moves:0,cards:shuf(ks.flatMap(k=>[{k,w:k},{k,w:VB[k].v[1]}])),done:{}};drawPairs()}
+let PU=[];
+function gPairs(){tabs('');let av=pool().filter(k=>!PU.includes(k));if(uniq(av,6).length<6){PU=[];av=pool()}const ks=uniq(av,6);PU.push(...ks);PR={open:[],found:0,moves:0,cards:shuf(ks.flatMap(k=>[{k,w:VB[k].v[0]},{k,w:VB[k].v[1].replace(/\//g,' / ')}])),done:{}};drawPairs()}
 function drawPairs(){scr.innerHTML=`<div class="qtop"><button class="back" onclick="go('games')">${I('x')}</button><div style="flex:1"></div></div>
  <div class="score"><span>Пары: <b class="hl">${PR.found} / 6</b></span><span>Ходы: ${PR.moves}</span></div>
  <div class="small" style="text-align:center;margin:8px 0 2px">Найди пары: глагол и его V2</div>
  <div class="memo">${PR.cards.map((c,i)=>PR.done[i]?`<div class="mc done">${c.w}</div>`:PR.open.includes(i)?`<div class="mc open">${c.w}</div>`:`<button class="mc back" onclick="flip(${i})">${I('cloud')}</button>`).join('')}</div>`}
-function flip(i){if(PR.open.length>=2)return;PR.open.push(i);say(PR.cards[i].w);drawPairs();
+function flip(i){if(PR.open.length>=2)return;PR.open.push(i);drawPairs();
  if(PR.open.length===2){PR.moves++;const[a,b]=PR.open.map(j=>PR.cards[j]);
   setTimeout(()=>{if(a.k===b.k){PR.done[PR.open[0]]=PR.done[PR.open[1]]=1;PR.found++;mark(a.k,true)}PR.open=[];drawPairs();
-   if(PR.found===6){chime(true);scr.insertAdjacentHTML('beforeend',`<div style="text-align:center;margin-top:18px"><div class="F" style="font-size:24px">Все пары найдены!</div><div class="sub" style="margin:4px 0 14px">за ${PR.moves} ${plural(PR.moves,'ход','хода','ходов')}</div><button class="btn" onclick="gPairs()">Ещё раз</button></div>`)}},a.k===b.k?500:950)}}
+   if(PR.found===6){chime(true);scr.insertAdjacentHTML('beforeend',`<div style="text-align:center;margin-top:18px"><div class="F" style="font-size:24px">Все пары найдены!</div><div class="sub" style="margin:4px 0 14px">за ${PR.moves} ${plural(PR.moves,'ход','хода','ходов')}</div><button class="btn" onclick="gPairs()">Новые пары</button></div>`)}},a.k===b.k?500:950)}}
 
 /* ===== CARDS ===== */
-let CS=0,CD=[],CX=0,CF=false;
-function cards(){const sets=[['Все',k=>true],['Сложные',k=>P.S[k]&&P.S[k].seen&&P.S[k].s<=1],['Пройденные',k=>P.S[k]&&P.S[k].seen]];
- CD=ALL.filter(sets[CS][1]);if(CX>=CD.length)CX=0;const k=CD[CX],v=k&&VB[k];
- const chips=`<div class="chips">${sets.map((s,i)=>`<button class="chip ${i===CS?'on':''}" onclick="CS=${i};CX=0;CF=false;cards()">${s[0]}</button>`).join('')}</div>`;
- if(!k){scr.innerHTML=`<div class="hi" style="margin-bottom:10px">Карточки</div>${chips}<div class="card empty">${CS===1?'Сложных глаголов пока нет. Они появятся, когда будут ошибки.':'Пока пусто — пройди первый остров.'}</div>`;return}
- scr.innerHTML=`<div class="row sp" style="margin-bottom:10px;flex:none"><div class="hi">Карточки</div><span class="pill" style="color:var(--hot)">${CX+1} / ${CD.length}</span></div>${chips}
- ${CF?`<div class="fc" onclick="CF=false;cards()" style="cursor:pointer"><div class="small">${v.v[0]} · ${v.ru}</div><div class="f3" style="margin:12px 0">${[0,1,2].map(i=>`<button onclick="event.stopPropagation();say('${v.v[i]}')"><small>V${i+1}</small>${v.v[i]}<span class="spk s">${I('snd')}</span></button>`).join('')}</div><div class="ex">${v.s.replace('___',`<b class="hl">${v.ans||v.v[v.f]}</b>`)}</div></div>
+/* P.cm[k]: 1 = «Знаю», 0 = «Ещё учу» (отметки в карточках). Ещё учу = отметка 0 или частые ошибки в заданиях. */
+let CS=0,CD=[],CX=0,CF=false,CM='home',CR={k:0,l:0,list:[]},CO=false;
+const cmOf=k=>(P.cm||{})[k];
+const cKnow=k=>cmOf(k)===1,cLearn=k=>cmOf(k)===0||(cmOf(k)!==1&&status(k)===1);
+const CSETS=[['Все',k=>true],['Ещё учу',cLearn],['Знаю',cKnow]];
+function ctag(k){return cKnow(k)?'<span class="ctag k">знаю</span>':cLearn(k)?'<span class="ctag l">учу</span>':'<span class="ctag n">—</span>'}
+function cards(){P.cm=P.cm||{};if(CM==='run')return cardRun();if(CM==='done')return cardDone();
+ const all=ALL,kn=all.filter(cKnow).length,le=all.filter(cLearn).length,nw=all.length-kn-le;
+ const list=ALL.filter(CSETS[CS][1]);
+ const chips=`<div class="chips">${CSETS.map((x,i)=>`<button class="chip ${i===CS?'on':''}" onclick="CS=${i};CO=false;cards()">${x[0]} ${ALL.filter(x[1]).length}</button>`).join('')}</div>`;
+ const deck=cardDeck(),lbl=CS===0?(nw?'Начать: '+deck.length+' '+plural(deck.length,'карточка','карточки','карточек'):'Повторить '+deck.length+' '+plural(deck.length,'карточку','карточки','карточек')):'Повторить: '+deck.length+' '+plural(deck.length,'карточка','карточки','карточек');
+ const show=CO?list:list.slice(0,12);
+ scr.innerHTML=`<div class="hi">Карточки</div><div class="sub" style="margin-bottom:10px">Вспомни 3 формы, переверни и отметь: «Знаю» или «Ещё учу»</div>
+ <div class="cstat"><div><b class="hl">${kn}</b><small>знаю</small></div><div><b style="color:var(--csh)">${le}</b><small>ещё учу</small></div><div><b style="color:var(--muted)">${nw}</b><small>новые</small></div></div>
+ <div class="mbar" style="margin:0 0 14px"><i style="width:${Math.round(kn/all.length*100)}%"></i></div>
+ ${chips}
+ ${deck.length?`<button class="btn" style="margin-bottom:14px" onclick="cardStart()">${lbl}</button>`:`<div class="card empty" style="margin-bottom:14px">${CS===1?'Здесь появятся глаголы, которые ты отметишь «Ещё учу» или в которых ошибаешься.':'Здесь появятся глаголы, которые ты отметишь «Знаю».'}</div>`}
+ ${list.length?`<div class="small" style="margin-bottom:6px">${CSETS[CS][0]}: ${list.length} ${plural(list.length,'глагол','глагола','глаголов')}</div>
+ <div class="card" style="padding:2px 12px">${show.map(k=>`<button class="crow" onclick="verbSheet('${k}')"><span>${fm(k,0)}</span><span>${fm(k,1)}</span><span>${fm(k,2)}</span>${ctag(k)}</button>`).join('')}</div>
+ ${list.length>show.length?`<button class="btn ghost" style="margin-top:12px" onclick="CO=true;cards()">Показать все ${list.length}</button>`:''}`:''}`}
+function cardDeck(){if(CS===0){const fresh=ALL.filter(k=>cmOf(k)===undefined&&!cLearn(k)),lr=ALL.filter(cLearn);return fresh.concat(shuf(lr)).slice(0,10).concat(fresh.length?[]:shuf(ALL.filter(cKnow))).slice(0,10)}
+ return shuf(ALL.filter(CSETS[CS][1])).slice(0,10)}
+function cardStart(){CD=cardDeck();CX=0;CF=false;CR={k:0,l:0,list:[]};CM='run';tabs('');cards()}
+function cardRun(){const k=CD[CX],v=VB[k],K=k;
+ scr.innerHTML=`<div class="qtop"><button class="back" onclick="CM='home';go('cards')">${I('x')}</button><div class="bar"><i style="width:${Math.round(CX/CD.length*100)}%"></i></div><span class="sub">${CX+1}/${CD.length}</span></div>
+ ${CF?`<div class="fc" onclick="CF=false;cards()" style="cursor:pointer"><div class="small">${v.v[0]} · ${v.ru}</div><div class="f3" style="margin:12px 0">${[0,1,2].map(i=>`<button onclick="event.stopPropagation();say('${v.v[i]}',0,this)"><small>V${i+1}</small><span>${fm(K,i)}</span><span class="spk s">${I('snd')}</span></button>`).join('')}</div><div class="ex">${v.s.replace('___',`<b class="hl">${sa(v)}</b>`)}</div></div>
   <div class="row" style="margin-top:18px"><button class="btn ghost" onclick="cardAns(0)">Ещё учу</button><button class="btn" onclick="cardAns(1)">Знаю</button></div>`
- :`<button class="fc front" onclick="CF=true;cards();say('${v.v.join(', ')}')">${cl(220,190,120,1)}<div class="small">V1</div><div style="text-align:center;position:relative"><div class="big" style="font-size:54px">${v.v[0]}</div><div class="sub" style="margin-top:8px">${v.ru}</div></div><div class="sub" style="text-align:center;position:relative">Нажми, чтобы перевернуть</div></button>`}`;
- if(!CF)say(v.v[0])}
-function cardAns(ok){const k=CD[CX];if(ok)mark(k,true);else{const x=st(k);x.seen=1;x.due=day(1);save()}CF=false;CX=(CX+1)%Math.max(1,CD.length);cards()}
+ :`<button class="fc front" onclick="CF=true;cards()">${cl(220,190,120,1)}<div class="small">V1</div><div style="text-align:center;position:relative"><div class="big" style="font-size:54px">${v.v[0]}</div><div class="sub" style="margin-top:8px">${v.ru}</div></div><div class="sub" style="text-align:center;position:relative">Вспомни V2 и V3 и нажми, чтобы перевернуть</div></button>`}`}
+function cardAns(ok){const k=CD[CX];P.cm=P.cm||{};P.cm[k]=ok?1:0;if(ok){CR.k++;mark(k,true)}else{CR.l++;CR.list.push(k);const x=st(k);x.seen=1;x.due=day(1)}save();
+ CF=false;CX++;if(CX>=CD.length){CM='done';chime()}cards()}
+function cardDone(){tabs('');
+ scr.innerHTML=`<div style="text-align:center;margin-top:24px">${I('star','bigstar')}<div class="F" style="font-size:26px">Круг пройден!</div>
+ <div class="sub" style="font-size:14.5px;margin:6px 0 16px">Знаю: <b class="hl">${CR.k}</b> · Ещё учу: <b style="color:var(--csh)">${CR.l}</b></div></div>
+ ${CR.list.length?`<div class="small" style="margin-bottom:6px">Стоит повторить</div><div class="card" style="padding:2px 12px;margin-bottom:14px">${CR.list.map(k=>vrow(k,0,1)).join('')}</div>
+ <button class="btn c" style="margin-bottom:12px" onclick="CD=shuf(CR.list.slice());CX=0;CF=false;CR={k:0,l:0,list:[]};CM='run';cards()">Повторить «Ещё учу»</button>`:''}
+ <button class="btn" style="margin-bottom:12px" onclick="cardStart()">Ещё 10 карточек</button>
+ <button class="btn ghost" onclick="CM='home';go('cards')">К карточкам</button>`}
 
 /* ===== ME ===== */
 function me(){const learned=ALL.filter(k=>status(k)===3).length,isl=ISL.filter(is=>starsOf(is.id)===3).length,acc=P.ans.t?Math.round(P.ans.c/P.ans.t*100):0;
