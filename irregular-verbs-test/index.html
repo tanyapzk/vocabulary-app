@@ -9,10 +9,9 @@
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{--ink:#23324D;--muted:#7787A6;--p:#4C8DFF;--psh:#2F64CF;--ps:#E3F0FF;--pi:#1F4FA8;--hot:#3D7FF5;--y:#FFC94A;--ysh:#E2A52A;--yi:#6B4600;--c:#FF8E7A;--csh:#E06A55;--line:#D5E4FA;--no:#FFE9E4;--noi:#C1513C;--nob:#FFC6BA;--okb:#7DB1FF}
 html,body{height:100%}
-body{font-family:Nunito,sans-serif;color:var(--ink);background:linear-gradient(160deg,#E2EFFF,#FFF4E3);display:grid;place-items:center;padding:20px}
-.phone{width:380px;height:760px;max-height:calc(100vh - 40px);border-radius:42px;border:8px solid #fff;box-shadow:0 26px 50px -26px rgba(60,110,200,.45);background:linear-gradient(180deg,#CFE5FF,#EAF3FF 50%,#FFF5E4);overflow:hidden;position:relative;display:flex;flex-direction:column}
-@media(max-width:520px){body{padding:0}.phone{width:100vw;height:100dvh;max-height:none;border:0;border-radius:0}}
-#scr{flex:1;overflow-y:auto;padding:20px 18px 24px;display:flex;flex-direction:column;position:relative}
+body{font-family:Nunito,sans-serif;color:var(--ink);background:#EAF3FF}
+.phone{width:100%;height:100vh;height:100dvh;background:linear-gradient(180deg,#CFE5FF,#EAF3FF 50%,#FFF5E4);overflow:hidden;position:relative;display:flex;flex-direction:column}
+#scr{flex:1;overflow-y:auto;padding:20px max(18px,calc(50% - 370px)) 24px;display:flex;flex-direction:column;position:relative}
 #scr.np{padding-bottom:18px}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 input{font:inherit}
@@ -60,7 +59,7 @@ input{font:inherit}
 .chips{display:flex;gap:6px;overflow-x:auto;flex:none;margin-bottom:10px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 /* tabs */
-.tabs{height:64px;display:flex;justify-content:space-around;align-items:center;background:rgba(255,255,255,.95);flex:none;padding-bottom:env(safe-area-inset-bottom)}
+.tabs{height:64px;display:flex;justify-content:space-around;padding-left:max(0px,calc(50% - 370px));padding-right:max(0px,calc(50% - 370px));align-items:center;background:rgba(255,255,255,.95);flex:none;padding-bottom:env(safe-area-inset-bottom)}
 .tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;color:var(--muted);font-weight:800}
 .tab svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tab.on{color:var(--hot)}
@@ -168,7 +167,7 @@ input{font:inherit}
 @keyframes up{from{transform:scale(.7);opacity:0}}
 @keyframes spin{from{transform:scale(0) rotate(-180deg)}}
 @keyframes fly{to{transform:translate(var(--x),var(--y2)) scale(.3);opacity:0}}
-.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:28px 28px 0 0;padding:14px 18px 22px;z-index:21;animation:sh .3s ease-out;max-height:88%;overflow-y:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-width:740px;margin:0 auto;background:#fff;border-radius:28px 28px 0 0;padding:14px 18px 22px;z-index:21;animation:sh .3s ease-out;max-height:88%;overflow-y:auto}
 @keyframes sh{from{transform:translateY(100%)}}
 .grab{width:42px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 14px}
 /* verbs */
@@ -215,6 +214,31 @@ input{font:inherit}
 /* flash */
 .fc{border-radius:26px;padding:20px;display:flex;flex-direction:column;min-height:330px;background:#fff;box-shadow:0 7px 0 var(--line);position:relative;overflow:hidden;width:100%;text-align:left}
 .fc.front{background:linear-gradient(160deg,#fff 40%,#EAF3FF);justify-content:space-between}
+
+@media(min-width:760px){.fb{margin:auto 0 -24px}.games{grid-template-columns:repeat(3,1fr)}.memo{grid-template-columns:repeat(4,1fr)}.badges{grid-template-columns:repeat(4,1fr)!important}.big{font-size:52px}}
+/* new games */
+.gc{background:var(--c);color:#fff;box-shadow:0 5px 0 var(--csh)}.gs{background:#fff;color:var(--pi);box-shadow:0 5px 0 var(--line)}
+.slot.ok{border-style:solid;background:var(--ps);color:var(--pi);border-color:var(--okb)}.slot.no{border-style:solid;background:var(--no);color:var(--noi);border-color:var(--nob)}
+.bq{text-align:center;background:#fff;border-radius:24px;padding:22px 12px;box-shadow:0 6px 0 var(--line);margin:10px 0 18px;flex:none}
+.bq2{font:600 22px Fredoka,Nunito,sans-serif;color:var(--hot);margin:6px 0 4px}
+.baskets{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;flex:none}
+.bask{background:var(--ps);border:2.5px solid var(--okb);border-radius:20px;padding:14px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:600 14px/1.15 Fredoka,Nunito,sans-serif;color:var(--pi);min-height:108px;box-shadow:0 4px 0 var(--okb)}
+.bask svg{width:30px;height:30px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bask.ok{background:var(--p);border-color:var(--psh);color:#fff;box-shadow:0 4px 0 var(--psh)}.bask.bad{background:var(--no);border-color:var(--nob);color:var(--noi);box-shadow:0 4px 0 var(--nob)}
+.drop{position:relative;flex:1;min-height:300px;border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,.8));overflow:hidden;margin:6px 0 10px;box-shadow:inset 0 0 0 2px #fff;transition:box-shadow .2s}
+.drop.hit{box-shadow:inset 0 0 0 4px var(--p)}
+.dw{position:absolute;top:0;transform:translate(-50%,-60px);background:#fff;border:2.5px solid var(--okb);border-radius:16px;padding:10px 14px;font-weight:800;font-size:17px;box-shadow:0 4px 0 var(--line);white-space:nowrap}
+.dw.bad{background:var(--no);border-color:var(--nob);color:var(--noi)}
+.dq{text-align:center;background:#fff;border-radius:18px;padding:10px;box-shadow:0 4px 0 var(--line);flex:none}
+/* badges */
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:12px}
+.bdg{background:rgba(255,255,255,.6);border-radius:16px;padding:10px 6px;text-align:center;box-shadow:0 4px 0 var(--line)}
+.bdg.on{background:#fff}
+.medal{width:42px;height:42px;border-radius:50%;margin:0 auto 6px;display:grid;place-items:center;background:#E8EFFA;color:#9AAAC6}
+.bdg.on .medal{background:linear-gradient(160deg,var(--y),var(--ysh));color:#fff;box-shadow:0 3px 0 var(--ysh)}
+.medal svg{width:22px;height:22px}
+.bdg b{display:block;font:600 13px/1.15 Fredoka,Nunito,sans-serif}.bdg:not(.on) b{color:var(--muted)}
+.bdg small{display:block;font-size:10.5px;color:var(--muted);font-weight:700;margin-top:3px;line-height:1.2}
 /* me */
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
 .stat{background:#fff;border-radius:16px;padding:12px;box-shadow:0 4px 0 var(--line)}
@@ -260,6 +284,7 @@ input{font:inherit}
 <symbol id="g-drop" viewBox="0 0 24 24"><path d="M12 3v14M6 11l6 6 6-6M4 21h16"/></symbol>
 <symbol id="g-bask" viewBox="0 0 24 24"><path d="M4 9h16l-1.6 10a2 2 0 0 1-2 1.7H7.6a2 2 0 0 1-2-1.7zM8 9l4-5 4 5"/></symbol>
 <symbol id="g-tf" viewBox="0 0 24 24"><path d="M4 12.5l3.5 3.5L14 9.5M14 14l6 6M20 14l-6 6"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7.5-4.6-9.5-9.3C1 8.2 3.2 4.5 6.9 4.5c2.1 0 3.6 1.1 5.1 3 1.5-1.9 3-3 5.1-3 3.7 0 5.9 3.7 4.4 7.2C19.5 16.4 12 21 12 21z"/></symbol>
 <symbol id="cloud" viewBox="0 0 64 32"><path fill="#fff" d="M14 30h38a10 10 0 0 0 1-20 14 14 0 0 0-26-3A11 11 0 0 0 14 30z"/></symbol>
 </defs></svg>
 
@@ -312,13 +337,13 @@ const NAME=U?U[0].toUpperCase()+U.slice(1):'';
 /* ===== NAV ===== */
 let TAB='path';
 function tabs(on){$('#tabs').innerHTML=on?`<div class="tabs">${[['path','Путь'],['verbs','Глаголы'],['games','Игры'],['cards','Карточки'],['me','Я']].map(([k,t])=>`<button class="tab ${k===on?'on':''}" onclick="go('${k}')">${I('t-'+(k==='verbs'?'list':k==='games'?'game':k))}${t}</button>`).join('')}</div>`:''}
-function go(t){TAB=t;if(t!=='cards')CM='home';speechSynthesis.cancel();scr.scrollTop=0;scr.className='';({path:home,verbs:verbs,games:games,cards:cards,me:me})[t]();tabs(t)}
+function go(t){TAB=t;if(GQ){if(GQ.raf)cancelAnimationFrame(GQ.raf);GQ=null}if(t!=='cards')CM='home';speechSynthesis.cancel();scr.scrollTop=0;scr.className='';({path:home,verbs:verbs,games:games,cards:cards,me:me})[t]();tabs(t)}
 const cl=(x,y,w,o=.85)=>`<svg class="cloud" style="left:${x}px;top:${y}px;width:${w}px;opacity:${o}"><use href="#cloud"/></svg>`;
 const starRow=(n,c='')=>`<div class="stars ${c}">${[1,2,3].map(i=>I('star',i<=n?'on':'')).join('')}</div>`;
 
 /* ===== HOME / PATH ===== */
 function home(){
- const n=ISL.length,H=104,W=scr.clientWidth-36,xs=[.5,.3,.5,.7];
+ const cs=getComputedStyle(scr),n=ISL.length,H=104,W=scr.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),xs=[.5,.3,.5,.7];
  const pos=ISL.map((is,i)=>({x:W*xs[i%4],y:i*H+50}));
  let curI=ISL.findIndex((is,i)=>unlocked(i)&&starsOf(is.id)<3);if(curI<0)curI=n-1;
  const nodes=ISL.map((is,i)=>{const s=starsOf(is.id),ok=unlocked(i),p=pos[i];
@@ -334,7 +359,7 @@ function home(){
  <svg class="trail"><polyline points="${pos.map(p=>p.x+','+p.y).join(' ')}"/></svg>${nodes}</div>`;
 }
 function plural(n,a,b,c){n=Math.abs(n)%100;const m=n%10;if(n>10&&n<20)return c;if(m>1&&m<5)return b;if(m===1)return a;return c}
-function toast(t){const d=document.createElement('div');d.textContent=t;d.style.cssText='position:absolute;left:18px;right:18px;top:18px;background:#23324D;color:#fff;border-radius:14px;padding:11px 14px;font-weight:700;font-size:13.5px;z-index:30;text-align:center';$('.phone').appendChild(d);setTimeout(()=>d.remove(),2200)}
+function toast(t){const d=document.createElement('div');d.textContent=t;d.style.cssText='position:absolute;left:50%;transform:translateX(-50%);width:min(420px,calc(100% - 36px));top:18px;background:#23324D;color:#fff;border-radius:14px;padding:11px 14px;font-weight:700;font-size:13.5px;z-index:30;text-align:center';$('.phone').appendChild(d);setTimeout(()=>d.remove(),2200)}
 
 /* ===== ISLAND ===== */
 let CI=0;
@@ -465,7 +490,7 @@ function checkS(){const s=sess(),t=s.q[s.i],v=VB[t.k],inp=$('#inp');if(inp.disab
 function finish(){const sp=Array.from({length:12},(_,i)=>{const a=i/12*6.28;return `<svg class="spark" style="left:50%;top:36%;--x:${Math.cos(a)*130}px;--y2:${Math.sin(a)*130}px"><use href="#star"/></svg>`}).join('');
  let title,sub,btn,big=false;
  if(SS.kind==='review'){title='Повторение готово!';sub='Глаголы стали крепче';btn=`go('path')`;chime()}
- else{const is=ISL[CI];P.stars[is.id]=P.stars[is.id]||{};P.stars[is.id][SS.n]=1;delete P.prog[SS.key];save();const n=starsOf(is.id);big=n===3;
+ else{const is=ISL[CI];P.stars[is.id]=P.stars[is.id]||{};P.stars[is.id][SS.n]=1;delete P.prog[SS.key];save();badgeCheck();const n=starsOf(is.id);big=n===3;
   const nx=ISL[CI+1];title=big?'Остров пройден!':'Часть пройдена!';
   sub=big?'Все три звезды собраны':(n>=2&&nx?'Открыт следующий остров: '+nx.name:'Звёзд на острове: '+n+' из 3');btn='island(CI)';chime(big)}
  const n=SS.kind==='part'?starsOf(ISL[CI].id):3;
@@ -505,10 +530,7 @@ let GT;
 function games(){clearInterval(GT);const seen=ALL.filter(k=>P.S[k]&&P.S[k].seen).length;
  scr.innerHTML=`<div class="hi">Игры</div><div class="sub" style="margin-bottom:12px">${seen>=6?seen+' пройденных глаголов':'Пока играем глаголами первых островов'}</div>
  <button class="daily" onclick="g60()"><div><small>Задание дня</small><b>60 секунд: V2</b><small>рекорд — ${P.rec60||0}</small></div><span class="go">${I('play')}</span></button>
- <div class="games">
-  <button class="game gb" onclick="g60()">${I('g-clock')}<div>60 секунд<small>сколько успеешь</small></div></button>
-  <button class="game gy" onclick="gPairs()">${I('g-pairs')}<div>Найди пару<small>переверни карточки</small></div></button>
-  ${[['g-tiles','Собери 3 формы','go — went — gone'],['g-bask','По корзинам','разложи по группам'],['g-tf','Верно или нет','teached? свайп'],['g-drop','Поймай форму','падают слова']].map(([i,t,s])=>`<button class="game gw" onclick="toast('Эта игра появится позже')"><span class="soon">скоро</span>${I(i)}<div>${t}<small>${s}</small></div></button>`).join('')}
+ <div class="games">${[['g60','g-clock','60 секунд','рекорд '+(P.rec60||0),'gb'],['gPairs','g-pairs','Найди пару','переверни карточки','gy'],['gBuild','g-tiles','Собери 3 формы','рекорд '+recOf('build')+' из 10','gc'],['gBask','g-bask','По корзинам','разложи по группам','gs'],['gTF','g-tf','Верно или нет','teached или taught?','gs'],['gDrop','g-drop','Поймай форму','рекорд '+recOf('drop'),'gb']].map(([f,i,t,sub,c])=>`<button class="game ${c}" onclick="${f}()">${I(i)}<div>${t}<small>${sub}</small></div></button>`).join('')}
  </div>`}
 let G;
 function g60(){tabs('');G={left:60,score:0,miss:[],k:null};clearInterval(GT);
@@ -524,7 +546,7 @@ function g60(){tabs('');G={left:60,score:0,miss:[],k:null};clearInterval(GT);
 function g60n(skip){if(skip&&G.k)G.miss.push(G.k);if(!G.deck||!G.deck.length)G.deck=shuf(pool()).filter(k=>k!==G.k);const k=G.deck.pop();G.k=k;$('#gw').textContent=VB[k].v[0];const i=$('#inp');i.value='';i.focus()}
 function g60c(){const i=$('#inp'),v=VB[G.k];if(!i.value.trim())return;if(judge(i.value,v.v[1])){G.score++;$('#gs').textContent=G.score;$('#gm').textContent='';g60n()}
  else{i.classList.add('shake');setTimeout(()=>i.classList.remove('shake'),400);$('#gm').innerHTML='Правильно: <b class="hl">'+fm(G.k,1)+'</b>';G.miss.push(G.k);mark(G.k,false);setTimeout(g60n,900)}}
-function g60end(){const rec=G.score>(P.rec60||0);if(rec){P.rec60=G.score;save()}chime(rec);
+function g60end(){const rec=G.score>(P.rec60||0);if(rec){P.rec60=G.score;save()}chime(rec);P.played=P.played||{};P.played['60']=1;save();badgeCheck();
  const m=[...new Set(G.miss)];
  scr.innerHTML=`<div style="text-align:center;margin-top:30px">${I('star','bigstar')}<div class="F" style="font-size:28px">${rec?'Новый рекорд!':'Время вышло!'}</div><div class="sub" style="font-size:15px;margin:6px 0 20px">Ты написал(а) <b class="hl">${G.score}</b> ${plural(G.score,'форму','формы','форм')}</div></div>
  ${m.length?`<div class="small" style="margin-bottom:6px">Стоит повторить</div><div class="card" style="padding:2px 12px;margin-bottom:16px">${m.map(k=>vrow(k,0,1)).join('')}</div>`:''}
@@ -539,7 +561,119 @@ function drawPairs(){scr.innerHTML=`<div class="qtop"><button class="back" oncli
 function flip(i){if(PR.open.length>=2)return;PR.open.push(i);drawPairs();
  if(PR.open.length===2){PR.moves++;const[a,b]=PR.open.map(j=>PR.cards[j]);
   setTimeout(()=>{if(a.k===b.k){PR.done[PR.open[0]]=PR.done[PR.open[1]]=1;PR.found++;mark(a.k,true)}PR.open=[];drawPairs();
-   if(PR.found===6){chime(true);scr.insertAdjacentHTML('beforeend',`<div style="text-align:center;margin-top:18px"><div class="F" style="font-size:24px">Все пары найдены!</div><div class="sub" style="margin:4px 0 14px">за ${PR.moves} ${plural(PR.moves,'ход','хода','ходов')}</div><button class="btn" onclick="gPairs()">Новые пары</button></div>`)}},a.k===b.k?500:950)}}
+   if(PR.found===6){chime(true);P.played=P.played||{};P.played.pairs=1;save();badgeCheck();scr.insertAdjacentHTML('beforeend',`<div style="text-align:center;margin-top:18px"><div class="F" style="font-size:24px">Все пары найдены!</div><div class="sub" style="margin:4px 0 14px">за ${PR.moves} ${plural(PR.moves,'ход','хода','ходов')}</div><button class="btn" onclick="gPairs()">Новые пары</button></div>`)}},a.k===b.k?500:950)}}
+
+/* ===== NEW GAMES ===== */
+P.rec=P.rec||{};
+const recOf=g=>(P.rec&&P.rec[g])||0;
+let GQ=null;
+function gHead(){return `<div class="qtop"><button class="back" onclick="gQuit()">${I('x')}</button><div class="bar"><i id="gbar" style="width:0%"></i></div><span class="sub" id="gcnt"></span></div>`}
+function gProg(i,n){$('#gbar').style.width=Math.round(i/n*100)+'%';$('#gcnt').textContent=(i+1)+'/'+n}
+function gQuit(){go('games')}
+function gResult(id,title,score,total,extra,missed,again){const best=recOf(id),rec=score>best;if(rec)P.rec[id]=score;P.played=P.played||{};P.played[id]=1;save();chime(rec);
+ if(GQ&&GQ.raf)cancelAnimationFrame(GQ.raf);GQ=null;const m=[...new Set(missed)];
+ scr.innerHTML=`<div style="text-align:center;margin-top:24px">${I('star','bigstar')}<div class="F" style="font-size:27px">${rec&&best?'Новый рекорд!':title}</div>
+ <div class="sub" style="font-size:15px;margin:6px 0 4px">${total?`<b class="hl">${score}</b> из ${total}`:`Счёт: <b class="hl">${score}</b>`}${extra?' · '+extra:''}</div><div class="sub" style="margin-bottom:18px">Рекорд: ${Math.max(best,score)}</div></div>
+ ${m.length?`<div class="small" style="margin-bottom:6px">Стоит повторить</div><div class="card" style="padding:2px 12px;margin-bottom:16px">${m.map(k=>vrow(k,0,1)).join('')}</div>`:''}
+ <button class="btn mt" onclick="${again}()">Ещё раз</button><button class="btn ghost" style="margin-top:12px" onclick="go('games')">К играм</button>`;badgeCheck()}
+
+/* 1. Собери 3 формы — 10 глаголов на скорость */
+function gBuild(){tabs('');GQ={id:'build',ks:shuf(pool()).slice(0,10),i:0,ok:0,miss:[],t0:Date.now(),f:[],el:[]};gBuildQ()}
+function gBuildQ(){const g=GQ;if(g.i>=g.ks.length)return gResult('build','Готово!',g.ok,g.ks.length,Math.round((Date.now()-g.t0)/1000)+' сек',g.miss,'gBuild');
+ const k=g.ks[g.i],v=VB[k];g.f=[];g.el=[];const w=[...wrongs(k,1),...wrongs(k,2)];
+ const tl=shuf([...new Set([v.v[1],v.v[2],...w])].concat(v.v[1]===v.v[2]?[v.v[2]]:[]));
+ scr.innerHTML=`${gHead()}<div class="small" style="text-align:center">Собери 3 формы как можно быстрее</div>
+ <div class="slots"><div class="slot f">${v.v[0]}</div><div class="slot" id="s1" onclick="gBuildUndo()">V2</div><div class="slot" id="s2">V3</div></div>
+ <div class="tiles">${tl.map(x=>`<button class="tile" onclick="gBuildPick(this,'${x}')">${x}</button>`).join('')}</div>
+ <div class="sub" id="gmsg" style="text-align:center;margin-top:16px;min-height:22px">Ошиблась с V2? Нажми на неё, чтобы убрать</div>`;gProg(g.i,g.ks.length)}
+function gBuildUndo(){const g=GQ;if(g.f.length!==1)return;g.f=[];g.el.forEach(x=>x.classList.remove('used'));g.el=[];const s1=$('#s1');s1.textContent='V2';s1.className='slot'}
+function gBuildPick(b,w){const g=GQ;if(g.f.length>=2)return;g.f.push(w);g.el.push(b);b.classList.add('used');const sl=$('#s'+g.f.length);sl.textContent=w;sl.className='slot g';
+ if(g.f.length<2)return;const k=g.ks[g.i],v=VB[k],ok=v.v[1]===g.f[0]&&v.v[2]===g.f[1];
+ document.querySelectorAll('.tile').forEach(x=>x.disabled=true);$('#s1').className='slot '+(v.v[1]===g.f[0]?'ok':'no');$('#s2').className='slot '+(v.v[2]===g.f[1]?'ok':'no');
+ if(ok){g.ok++;mark(k,true);$('#gmsg').innerHTML='<b class="hl">Верно!</b>'}else{g.miss.push(k);mark(k,false);$('#gmsg').innerHTML='Правильно: <b class="hl">'+v.v[0]+' — '+fm(k,1)+' — '+fm(k,2)+'</b>'}
+ setTimeout(()=>{if(GQ===g){g.i++;gBuildQ()}},ok?700:1800)}
+
+/* 2. По корзинам — разложи глаголы по группам */
+const CAT={aaa:'A-A-A',aaa2:'A-A-A',ought:'-ought / -aught',dt:'d → t',ept:'ee → e + t',eat:'+ t',iau:'i — a — u',vow1:'Меняется гласная',vow2:'Меняется гласная',eo:'ee → e · e → o',ew:'-ew / -own',ed:'-ed + -n',oen:'o + en',ien:'i — o — i + en',en3:'+ en',orn:'-orn · -iven'};
+const FAM={aaa:'A',aaa2:'A',ought:'B',dt:'C',ept:'C',eat:'C',iau:'D',vow1:'D',vow2:'D',eo:'D',ew:'E',ed:'E',oen:'F',ien:'F',en3:'F',orn:'F'};
+function gBask(){tabs('');const fams={};Object.keys(FAM).forEach(id=>(fams[FAM[id]]=fams[FAM[id]]||[]).push(id));
+ const cats=pick(Object.keys(fams),3).map(f=>CAT[pick(fams[f],1)[0]]),q=[];
+ cats.forEach(c=>{const ks=ISL.filter(is=>CAT[is.id]===c).flatMap(is=>is.verbs);pick(ks,4).forEach(k=>q.push({k,c}))});
+ GQ={id:'bask',cats,q:shuf(q),i:0,ok:0,miss:[]};gBaskQ()}
+function gBaskQ(){const g=GQ;if(g.i>=g.q.length)return gResult('bask','Готово!',g.ok,g.q.length,'',g.miss,'gBask');
+ const t=g.q[g.i],v=VB[t.k];
+ scr.innerHTML=`${gHead()}<div class="small" style="text-align:center">В какую группу этот глагол?</div>
+ <div class="bq"><div class="big">${v.v[0]}</div><div class="bq2">${fm(t.k,1)} — ${fm(t.k,2)}</div><div class="sub">${v.ru}</div></div>
+ <div class="baskets">${g.cats.map((c,i)=>`<button class="bask" data-c="${i}" onclick="gBaskPick(this,${i})">${I('g-bask')}<span>${c}</span></button>`).join('')}</div>
+ <div id="gmsg" class="sub" style="text-align:center;min-height:22px;margin-top:12px"></div>`;gProg(g.i,g.q.length)}
+function gBaskPick(b,i){const g=GQ;if(g.lock)return;g.lock=1;const t=g.q[g.i],ri=g.cats.indexOf(t.c),ok=i===ri;
+ document.querySelectorAll('.bask').forEach(x=>{if(+x.dataset.c===ri)x.classList.add('ok')});
+ if(ok){g.ok++;$('#gmsg').innerHTML='<b class="hl">Верно!</b>'}else{b.classList.add('bad');g.miss.push(t.k);$('#gmsg').innerHTML='Это группа <b class="hl">'+t.c+'</b>'}
+ setTimeout(()=>{if(GQ===g){g.lock=0;g.i++;gBaskQ()}},ok?650:1700)}
+
+/* 3. Верно или нет — 15 форм */
+function gTF(){tabs('');const ks=shuf(pool()).slice(0,15);
+ GQ={id:'tf',q:ks.map(k=>{const idx=1+Math.floor(Math.random()*2),tr=Math.random()<.5,w=tr?'':pick(wrongs(k,idx),1)[0];return w?{k,idx,tr:false,w}:{k,idx,tr:true,w:pick(VB[k].v[idx].split('/'),1)[0]}}),i:0,ok:0,miss:[]};gTFQ()}
+function gTFQ(){const g=GQ;if(g.i>=g.q.length)return gResult('tf','Готово!',g.ok,g.q.length,'',g.miss,'gTF');
+ const t=g.q[g.i],v=VB[t.k];
+ scr.innerHTML=`${gHead()}<div class="small" style="text-align:center">Верно или нет?</div>
+ <div class="bq"><div class="sub" style="font-size:14px">V${t.idx+1} от <b>${v.v[0]}</b> · ${v.ru}</div><div class="big" style="margin-top:10px" id="tfw">${t.w}</div></div>
+ <div class="row" style="gap:12px;flex:none"><button class="btn c" onclick="gTFPick(0)">Неверно</button><button class="btn" onclick="gTFPick(1)">Верно</button></div>
+ <div id="gmsg" class="sub" style="text-align:center;min-height:22px;margin-top:16px;font-size:14px"></div>`;gProg(g.i,g.q.length)}
+function gTFPick(a){const g=GQ;if(g.lock)return;g.lock=1;const t=g.q[g.i],ok=(a===1)===t.tr;if(ok)g.ok++;else{g.miss.push(t.k);mark(t.k,false)}
+ const w=$('#tfw');w.style.color=t.tr?'var(--hot)':'var(--noi)';if(!t.tr)w.style.textDecoration='line-through';
+ $('#gmsg').innerHTML=(ok?'<b class="hl">Да!</b> ':'<b style="color:var(--noi)">Нет.</b> ')+VB[t.k].v[0]+' — '+fm(t.k,1)+' — '+fm(t.k,2);
+ setTimeout(()=>{if(GQ===g){g.lock=0;g.i++;gTFQ()}},ok?1000:1900)}
+
+/* 4. Поймай форму — 3 жизни, слова падают всё быстрее */
+function gDrop(){tabs('');GQ={id:'drop',deck:shuf(pool()),score:0,lives:3,miss:[],items:[],speed:45,last:0};
+ scr.innerHTML=`<div class="qtop"><button class="back" onclick="gQuit()">${I('x')}</button><div style="flex:1"></div></div>
+ <div class="score"><span>Счёт: <b class="hl" id="gs">0</b></span><span id="gl"></span></div>
+ <div class="drop" id="drop"></div>
+ <div class="dq"><div class="small">Поймай</div><div class="F" id="dq" style="font-size:24px"></div></div>`;
+ gDropLives();setTimeout(()=>{if(!GQ||GQ.id!=='drop')return;gDropNext();GQ.last=performance.now();GQ.raf=requestAnimationFrame(gDropTick)},50)}
+function gDropLives(){$('#gl').innerHTML=[0,1,2].map(i=>`<svg style="width:16px;height:16px;vertical-align:-3px;color:${i<GQ.lives?'var(--c)':'#D5E4FA'}"><use href="#heart"/></svg>`).join(' ')}
+function gDropNext(){const g=GQ;if(!g.deck.length)g.deck=shuf(pool()).filter(k=>k!==g.k);const k=g.deck.pop(),v=VB[k],idx=1+Math.floor(Math.random()*2);
+ g.k=k;g.idx=idx;const f=$('#drop');f.innerHTML='';const W=f.clientWidth;
+ const words=shuf([{w:pick(v.v[idx].split('/'),1)[0],ok:1},...wrongs(k,idx).slice(0,2).map(w=>({w,ok:0}))]),lanes=shuf([0,1,2]);
+ g.items=words.map((o,i)=>{const el=document.createElement('button');el.className='dw';el.textContent=o.w;f.appendChild(el);el.style.left=((lanes[i]+.5)*W/3)+'px';
+  const it={el,o,y:-50-i*80};el.onclick=()=>gDropHit(it);return it});
+ $('#dq').innerHTML=`V${idx+1} от <span class="hl">${v.v[0]}</span>`}
+function gDropHit(it){const g=GQ;if(!g||it.gone)return;
+ if(it.o.ok){g.score++;$('#gs').textContent=g.score;mark(g.k,true);g.speed=Math.min(150,g.speed+5);const f=$('#drop');f.classList.add('hit');setTimeout(()=>f&&f.classList.remove('hit'),250);gDropNext();return}
+ it.gone=1;it.el.classList.add('bad');setTimeout(()=>it.el.remove(),350);gDropLose()}
+function gDropLose(){const g=GQ;g.lives--;g.miss.push(g.k);mark(g.k,false);gDropLives();if(g.lives<=0)setTimeout(()=>{if(GQ===g)gResult('drop','Игра окончена',g.score,0,'',g.miss,'gDrop')},400)}
+function gDropTick(now){const g=GQ;if(!g||g.id!=='drop'||g.lives<=0)return;const dt=Math.min(.05,(now-g.last)/1000);g.last=now;const d=$('#drop');if(!d)return;const H=d.clientHeight;
+ for(const it of g.items){if(it.gone)continue;it.y+=g.speed*dt;it.el.style.transform=`translate(-50%,${it.y}px)`;
+  if(it.y>H-30){it.gone=1;it.el.remove();if(it.o.ok){$('#dq').innerHTML+=` <span class="sub">· было <b class="hl">${fm(g.k,g.idx)}</b></span>`;gDropLose();if(g.lives>0)setTimeout(()=>{if(GQ===g)gDropNext()},900)}}}
+ g.raf=requestAnimationFrame(gDropTick)}
+
+/* ===== НАГРАДЫ ===== */
+const BADGES=[
+ ['first','Первая звезда','Пройди часть острова',()=>Object.keys(P.stars).length>0],
+ ['isl1','Первый остров','3 звезды на острове',()=>ISL.some(is=>starsOf(is.id)===3)],
+ ['c1','Контрольная 1','Пройди 1-ю контрольную',()=>starsOf('c1')>=2],
+ ['c2','Контрольная 2','Пройди 2-ю контрольную',()=>starsOf('c2')>=2],
+ ['c3','Контрольная 3','Пройди 3-ю контрольную',()=>starsOf('c3')>=2],
+ ['c4','Финал','Пройди финальную',()=>starsOf('c4')>=2],
+ ['w25','25 глаголов','Выучи 25 глаголов',()=>ALL.filter(k=>status(k)===3).length>=25],
+ ['w60','60 глаголов','Выучи 60 глаголов',()=>ALL.filter(k=>status(k)===3).length>=60],
+ ['wall','Все '+ALL.length,'Выучи все глаголы',()=>ALL.every(k=>status(k)===3)],
+ ['s3','3 дня подряд','Занимайся 3 дня',()=>streak()>=3],
+ ['s7','Неделя подряд','Занимайся 7 дней',()=>streak()>=7],
+ ['r60','Быстрые пальцы','15 форм за 60 секунд',()=>(P.rec60||0)>=15],
+ ['games','Игрок','Сыграй во все 6 игр',()=>['60','pairs','build','bask','tf','drop'].every(x=>(P.played||{})[x])],
+ ['cards','30 карточек','30 раз «Знаю»',()=>Object.values(P.cm||{}).filter(x=>x===1).length>=30],
+ ['all3','Всё небо','3 звезды на всех островах',()=>ISL.every(is=>starsOf(is.id)===3)]];
+function badgeCheck(){P.badges=P.badges||{};const n=BADGES.filter(b=>!P.badges[b[0]]&&b[3]());if(!n.length)return;n.forEach(b=>P.badges[b[0]]=day());save();setTimeout(()=>toast('Новая награда: '+n.map(b=>b[1]).join(', ')),500)}
+function badgesHTML(){P.badges=P.badges||{};const got=BADGES.filter(b=>P.badges[b[0]]).length,all3=!!P.badges.all3;
+ return `<div class="small" style="margin:16px 0 6px">Награды · ${got} из ${BADGES.length}</div>
+ <div class="badges">${BADGES.map(b=>{const on=P.badges[b[0]];return `<div class="bdg ${on?'on':''}"><div class="medal">${I(on?'star':'lock')}</div><b>${b[1]}</b><small>${b[2]}</small></div>`}).join('')}</div>
+ ${all3?`<button class="btn y" onclick="cert()">Мой сертификат</button>`:`<div class="card empty">Собери 3 звезды на всех островах — откроется сертификат</div>`}`}
+function cert(){const o=document.createElement('div');o.className='over';o.onclick=e=>{if(e.target===o)o.remove()};
+ o.innerHTML=`<div class="pop">${I('star','bigstar')}<div class="small">Сертификат</div><div class="F" style="font-size:28px;margin:4px 0">Irregular <span class="hl">Verbs</span></div>
+ <div class="F" style="font-size:20px;margin:6px 0">${NAME||''}</div><div class="sub" style="font-size:14px;line-height:1.4">Пройдены все ${ISL.length} островов<br>Выучено глаголов: ${ALL.filter(k=>status(k)===3).length} из ${ALL.length}</div>
+ <div class="small" style="margin:12px 0 14px">${new Date().toLocaleDateString('ru-RU')}</div><button class="btn" onclick="this.closest('.over').remove()">Ура!</button></div>`;$('.phone').appendChild(o)}
 
 /* ===== CARDS ===== */
 /* P.cm[k]: 1 = «Знаю», 0 = «Ещё учу» (отметки в карточках). Ещё учу = отметка 0 или частые ошибки в заданиях. */
@@ -571,7 +705,7 @@ function cardRun(){const k=CD[CX],v=VB[k],K=k;
   <div class="row" style="margin-top:18px"><button class="btn ghost" onclick="cardAns(0)">Ещё учу</button><button class="btn" onclick="cardAns(1)">Знаю</button></div>`
  :`<button class="fc front" onclick="CF=true;cards()">${cl(220,190,120,1)}<div class="small">V1</div><div style="text-align:center;position:relative"><div class="big" style="font-size:54px">${v.v[0]}</div><div class="sub" style="margin-top:8px">${v.ru}</div></div><div class="sub" style="text-align:center;position:relative">Вспомни V2 и V3 и нажми, чтобы перевернуть</div></button>`}`}
 function cardAns(ok){const k=CD[CX];P.cm=P.cm||{};P.cm[k]=ok?1:0;if(ok){CR.k++;mark(k,true)}else{CR.l++;CR.list.push(k);const x=st(k);x.seen=1;x.due=day(1)}save();
- CF=false;CX++;if(CX>=CD.length){CM='done';chime()}cards()}
+ CF=false;CX++;if(CX>=CD.length){CM='done';chime();badgeCheck()}cards()}
 function cardDone(){tabs('');
  scr.innerHTML=`<div style="text-align:center;margin-top:24px">${I('star','bigstar')}<div class="F" style="font-size:26px">Круг пройден!</div>
  <div class="sub" style="font-size:14.5px;margin:6px 0 16px">Знаю: <b class="hl">${CR.k}</b> · Ещё учу: <b style="color:var(--csh)">${CR.l}</b></div></div>
@@ -581,7 +715,7 @@ function cardDone(){tabs('');
  <button class="btn ghost" onclick="CM='home';go('cards')">К карточкам</button>`}
 
 /* ===== ME ===== */
-function me(){const learned=ALL.filter(k=>status(k)===3).length,isl=ISL.filter(is=>starsOf(is.id)===3).length,acc=P.ans.t?Math.round(P.ans.c/P.ans.t*100):0;
+function me(){badgeCheck();const learned=ALL.filter(k=>status(k)===3).length,isl=ISL.filter(is=>starsOf(is.id)===3).length,acc=P.ans.t?Math.round(P.ans.c/P.ans.t*100):0;
  const days=[...Array(7)].map((_,i)=>day(i-6)),max=Math.max(1,...days.map(d=>P.act[d]||0));
  const wd=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];const d=due(),weak=ALL.filter(k=>status(k)===1);
  scr.innerHTML=`<div class="hi" style="margin-bottom:12px">${NAME?NAME+', твой прогресс':'Мой прогресс'}</div>
@@ -592,8 +726,10 @@ function me(){const learned=ALL.filter(k=>status(k)===3).length,isl=ISL.filter(i
  ${d.length?`<div class="card" style="padding:2px 12px;margin:6px 0 10px">${d.slice(0,8).map(k=>`<div class="hard">${VB[k].v.join(' — ')}${P.S[k].err?`<em>${P.S[k].err} ${plural(P.S[k].err,'ошибка','ошибки','ошибок')}</em>`:''}</div>`).join('')}</div><button class="btn y" onclick="startReview()">Повторить сейчас</button>`
  :`<div class="card empty" style="margin-top:6px">На сегодня повторять нечего</div>`}
  ${weak.length?`<div class="small" style="margin:16px 0 6px">Часто ошибаюсь</div><div class="card" style="padding:2px 12px">${weak.map(k=>`<div class="hard">${VB[k].v.join(' — ')}<em>${P.S[k].err} ${plural(P.S[k].err,'ошибка','ошибки','ошибок')}</em></div>`).join('')}</div>`:''}
+ ${badgesHTML()}
  <button style="margin:22px auto 0;display:block;font-size:12px;color:var(--muted);font-weight:700;text-decoration:underline" onclick="if(confirm('Стереть весь прогресс на этом устройстве?')){localStorage.removeItem(KEY);location.reload()}">Сбросить прогресс (для теста)</button>`}
 
+let LW=innerWidth;addEventListener('resize',()=>{if(innerWidth===LW)return;LW=innerWidth;clearTimeout(window._rz);window._rz=setTimeout(()=>{if(TAB==='path'&&$('#map'))home()},200)});
 go('path');
 </script>
 </body>
