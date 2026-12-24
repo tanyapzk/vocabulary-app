@@ -426,6 +426,17 @@ html,body{overflow:hidden;overscroll-behavior:none}
 .sndb.sw b{flex:1;color:var(--ink);font-weight:800;font-size:0.9375rem;line-height:1.3}.sndb.sw small{display:block;color:var(--muted);font-weight:700;font-size:0.78125rem;margin-top:0.0625rem}
 .sndb.sw i{width:3rem;height:1.75rem;border-radius:6rem;background:var(--gb);position:relative;flex:none;transition:background .2s}.sndb.sw i:after{content:'';position:absolute;top:0.1875rem;left:1.4375rem;width:1.375rem;height:1.375rem;border-radius:50%;background:#fff;box-shadow:0 0.0625rem 0.1875rem rgba(35,50,77,.3);transition:left .2s}
 .sndb.sw.off{color:#8FA0BE}.sndb.sw.off i{background:#C9D5E8}.sndb.sw.off i:after{left:0.1875rem}
+/* проверка отмеченных и флажки */
+.cw{margin:0 0 1.125rem;padding:0.125rem 0.875rem;text-align:left}.cwr{display:grid;grid-template-columns:1.25rem minmax(0,1fr);gap:0.625rem;align-items:center;padding:0.5625rem 0;border-top:0.09375rem solid #E8F0FC}.cwr:first-child{border-top:0}.cwr svg{width:1.25rem;height:1.25rem;display:block}.wel .cwr svg:first-child{width:1.25rem;height:1.25rem;margin:0}.cwr b{display:block;font-weight:800;font-size:1rem;color:var(--ink);line-height:1.25}.cwr small{display:block;font-size:0.8125rem;font-weight:700;color:var(--muted);line-height:1.3}
+.pn .pfl{position:absolute;left:36px;top:-27px;width:38px;height:44px;overflow:visible;pointer-events:none}.pn .pfl text{font:800 14px Nunito,sans-serif;fill:#fff;text-anchor:middle}
+.pn .pfl.lf{left:3px}
+.pn.p-wait{background:#fff;color:#3D7FF5;box-shadow:0 6px 0 #C3D3EB,inset 0 0 0 3px #7DB1FF}
+.pl.fl{cursor:pointer}.pl .ptag{display:block;width:max-content;max-width:100%;margin:3px auto 1px;background:#FFE9E4;color:#C1513C;border-radius:8px;padding:3px 8px 2px;font-weight:800}
+.pl .pst.hol svg path{fill:none;stroke:#9DB4D8;stroke-width:1.8}
+.fcard{background:#fff;border-radius:1.25rem;box-shadow:0 0.3125rem 0 var(--line);padding:0.875rem 0.875rem 0.9375rem;margin:0 0 1.125rem;text-align:center;flex:none}.fcard>b{display:flex;justify-content:center;align-items:center;gap:0.4375rem;font-weight:800;font-size:1.0625rem;color:#C1513C}.fcard>b svg{width:1.25rem;height:1.25rem}.fcard .fw{font-weight:800;font-size:1.1875rem;margin:0.4375rem 0 0;color:var(--ink)}.fcard .fw small{display:block;font-size:0.84375rem;font-weight:700;color:var(--muted)}.fcard .btn{margin-top:0.875rem}.fcard .sub{margin-top:0.75rem;font-size:0.8125rem}
+.cwl .F{font:800 1.5rem/1.25 Nunito,sans-serif}.cwl p{text-wrap:balance}
+/* узкий экран: значки в шапке не доходят до края */
+@media(max-width:379px){.hvA{gap:0.375rem}.hvA .bt{font-size:1.375rem}.hchips{gap:0.3125rem}.hchips .chp{padding:0 0.5rem 0 0.3125rem;gap:0.25rem;font-size:0.8125rem}.hchips .chp small{font-size:0.6875rem}.hchips .chp.f{padding-left:0.5rem}}
 </style>
 </head>
 <body>
@@ -519,7 +530,7 @@ const chime=big=>SFX.play(big?'record':'done');
  Новичок (знает меньше 15): сначала знакомые, потом самые простые. Знает часть: в основном ещё не выученные, простые и редкие вперемешку, знакомый лишь иногда.
  Глагол не возвращается, пока не прошла хотя бы половина набора его уровня ===== */
 const LAD=k=>VB[k].rank-1;
-function level(){const ok={};ISL.forEach(is=>{if(is.v&&starsOf(is.id)>=2)is.verbs.forEach(k=>ok[k]=1)});const kn=new Set(ALL.filter(k=>status(k)===3||(ok[k]&&status(k)!==1))),
+function level(){const ok={};ISL.forEach(is=>{if(is.v&&starsOf(is.id)>=2){const f=flags(is);is.verbs.forEach(k=>{if(!f.includes(k))ok[k]=1})}});const kn=new Set(ALL.filter(k=>status(k)===3||(ok[k]&&status(k)!==1))),
  conf=ALL.filter(k=>!kn.has(k)&&status(k)===2&&P.S[k].s>0).length,lim=34+kn.size+Math.floor(conf/2),open=new Set();ISL.forEach((is,i)=>{if(is.v&&unlocked(i))is.verbs.forEach(k=>open.add(k))});
  const top=new Set(ALL.slice().sort((a,b)=>LAD(a)-LAD(b)).slice(0,lim));return {kn,exp:kn.size>=15,open,set:ALL.filter(k=>top.has(k)||kn.has(k)||open.has(k)||status(k))}}
 function deal(n,o={}){P.deal=P.deal||{};const id=o.key||'g';let D=P.deal[id];if(!D||D.c==null)D=P.deal[id]={c:0,u:{}};
@@ -541,22 +552,60 @@ if(P.cm&&!P.v4){Object.keys(P.cm).forEach(k=>{if(P.cm[k]===1&&VB[k]&&!(P.S[k]&&P
 function mark(k,ok){const x=st(k);x.seen=1;P.ans.t++;P.act[day()]=(P.act[day()]||0)+1;
  if(ok){P.ans.c++;if(x.last!==day()){x.s=Math.min(3,x.s+1);x.last=day()}x.due=day([1,1,3,7][x.s]||14)}
  else{x.s=Math.max(0,x.s-1);x.err++;x.m=0;x.due=day(1)}save()}
-const due=()=>ALL.filter(k=>{const x=P.S[k];return x&&x.seen&&x.due&&x.due<=day()&&(SK()[k]||starsReal(VB[k].isl)>=1)});
+const due=(F=new Set(allFlags()))=>ALL.filter(k=>{const x=P.S[k];return F.has(k)||x&&x.seen&&x.due&&x.due<=day()&&(SK()[k]||starsReal(VB[k].isl)>=1)});
 /* ===== ЗНАКОМЫЕ ГЛАГОЛЫ: A — отметить самой, C — «Я это знаю, проверь меня» на острове =====
  P.skip[k]={s,e,n,ok}: что было до отметки; ok=1 — проверен (тестом острова или контрольной). Ошибка на контрольной снимает отметку.
  P.sk[id]=1: остров однажды был пройден отметкой, поэтому вернувшийся глагол не закрывает дорогу дальше */
 const SK=()=>P.skip||(P.skip={}),starsReal=id=>{const s=P.stars[id]||{};return (s[1]?1:0)+(s[2]?1:0)+(s[3]?1:0)};
 const left=is=>is.v?is.verbs.filter(k=>!SK()[k]):is.verbs;
-const starsOf=id=>{const r=starsReal(id),is=ISL.find(x=>x.id===id);return r<3&&is.v&&!left(is).length?3:r};
+const starsOf=id=>{const r=starsReal(id),is=ISL.find(x=>x.id===id);return r<3&&is.v&&!left(is).length?3:flags(is).length?2:r};
 const passed=i=>starsOf(ISL[i].id)>=2||!!(P.sk||{})[ISL[i].id],unlocked=i=>i===0||passed(i-1);
 /* что учить на острове: только незнакомое; если остров уже пройден — все */
-const todo=is=>{const l=left(is);return is.v&&l.length&&starsReal(is.id)<3?l:is.verbs};
+const todo=is=>{const l=left(is);return is.v&&l.length&&starsReal(is.id)<3&&!flags(is).length?l:is.verbs};
 const sure=k=>status(k)===3&&!(SK()[k]&&!SK()[k].ok);
 const vw=n=>n+' '+plural(n,'глагол','глагола','глаголов');
 function kOn(k,ok){const x=st(k);if(!SK()[k])SK()[k]={s:x.s,e:x.err,n:x.seen};if(ok)SK()[k].ok=1;x.seen=1;x.s=3;x.m=0;x.last=day();x.due=day(7)}
 function kOff(k){const o=SK()[k],x=st(k);if(!o)return;x.s=o.s;x.err=o.e;x.seen=o.n;x.due=o.n?day():'';delete SK()[k]}
 function kFresh(is){[1,2,3].forEach(n=>delete P.prog[is.id+'_'+n])}
 function kSettle(){P.sk=P.sk||{};ISL.forEach(is=>{if(is.v&&!left(is).length)P.sk[is.id]=1;if(is.ctrl)[1,2,3].forEach(n=>{const p=P.prog[is.id+'_'+n];if(p&&!p.i)delete P.prog[is.id+'_'+n]})});P.hi=1;save()}
+/* ===== ПРОВЕРКА ОТМЕЧЕННЫХ ГЛАГОЛОВ И ФЛАЖКИ (2026-12-24) =====
+ Отметила в «Что ты уже знаешь?» → «Давай проверим!» → итог. P.chk={q,i,bad}: проверка с места, где вышла.
+ flags(is): остров, где знаешь половину глаголов и больше, открыт: две звезды и флажок с оставшимися словами.
+ Флажок снимают: разбор этих слов (fixRun), «Повторить» без ошибки, верные ответы на контрольной.
+ waits(is): остров засчитан по отметке, но ещё не проверен: звёзды пустые, «ждёт проверки». */
+const flags=is=>{if(!is.v||starsReal(is.id)>=2)return [];const l=left(is);return l.length&&l.length<=is.verbs.length/2?l:[]};
+const allFlags=()=>ISL.flatMap(flags),nv=k=>!!SK()[k]&&!SK()[k].ok;
+const waits=is=>!!is.v&&starsReal(is.id)<2&&left(is).length<=is.verbs.length/2&&is.verbs.some(nv);
+const unv=()=>ALL.filter(k=>nv(k)&&starsReal(VB[k].isl)<2);
+const FLAG=(n,c)=>`<svg viewBox="0 0 38 44" ${n?`class="pfl ${c||''}"`:''}><path d="M7 4v37" stroke="#fff" stroke-width="8" stroke-linecap="round"/><path d="M7 5h25q3 0 1.500 2.600L29 14l4.500 6.400Q35 23 32 23H7z" fill="#FF8E7A" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M7 4v37" stroke="#C1513C" stroke-width="4" stroke-linecap="round"/>${n?`<text x="20" y="18.800">${n}</text>`:''}</svg>`;
+const f3s=k=>VB[k].v.map(x=>x.replace(/\//g,' / ')).join(' — '),kArr=b=>JSON.stringify(b).replace(/"/g,"'"),kNames=b=>b.map(k=>VB[k].v[0]).join(', ');
+const cRow=k=>`<div class="cwr">${FLAG()}<div><b>${f3s(k)}</b><small>${VB[k].ru}</small></div></div>`;
+const cTime=n=>{const m=n*5/60,a=Math.floor(m),b=Math.ceil(m);return n<=11?'меньше минуты':a===b||a<1?b+' '+plural(b,'минута','минуты','минут'):`${a}–${b} ${plural(b,'минута','минуты','минут')}`};
+let CQ=null,FSEE=0;
+function cStart(){const n=unv().length;if(!n)return go('path');tabs('');scr.className='';scr.scrollTop=0;
+ scr.innerHTML=`<div class="wel cwl"><div>${VG.svg('front')}<div class="F">Давай проверим!</div><p>Ты знаешь <b style="color:var(--ink)">${vw(n)}</b>. Быстро пройдёмся по&nbsp;${n===1?'нему':'ним'}, это&nbsp;${cTime(n).replace(' ','&nbsp;')}. Ошибаться не&nbsp;страшно: такие слова отметим флажком, и&nbsp;они не&nbsp;потеряются</p><button class="btn" onclick="cRun()">Проверить</button><button class="btn ghost" onclick="go('path')">Позже</button></div></div>`}
+function cRun(ks){const g=P.chk;
+ if(!ks&&g&&g.i<g.q.length){const u=unv(),r=g.q.slice(g.i).filter(k=>u.includes(k));g.q=[...g.q.slice(0,g.i),...r,...shuf(u.filter(k=>!r.includes(k)))];if(g.i<g.q.length){save();return cAsk()}}
+ const q=shuf(ks||unv());if(!q.length)return go('path');P.chk={q,i:0,bad:[]};save();cAsk()}
+function cAsk(){const g=P.chk,k=g.q[g.i],v=VB[k],sl=x=>x.replace(/\//g,' / ');CQ={o:kOpts(k),lock:0};tabs('');scr.className='';scr.scrollTop=0;
+ scr.innerHTML=`<div class="qtop"><button class="back" onclick="cSettle();go('path')">${I('x')}</button>${SFX.btn()}<div class="bar"><i style="width:${Math.round(g.i/g.q.length*100)}%"></i></div><span class="sub">${g.i+1}/${g.q.length}</span></div><div class="kq"><div class="small">Выбери верные формы</div><div class="big">${v.v[0]}</div><div class="sub">${v.ru}</div></div>
+ ${CQ.o.map((o,i)=>`<button class="opt" onclick="cAns(${i})">${sl(o[0])} — ${sl(o[1])}</button>`).join('')}<button class="btn ghost" style="margin-top:0.5rem;flex:none" onclick="cAns(-1)">Не знаю</button>`}
+function cAns(i){const c=CQ,g=P.chk;if(!c||c.lock)return;c.lock=1;const E=[...document.querySelectorAll('.opt')],k=g.q[g.i],ok=i>=0&&!!c.o[i][2];c.o.forEach((o,j)=>{if(o[2])E[j].classList.add('ok')});if(i>=0&&!ok)E[i].classList.add('bad');SFX.play(ok?'ok':'bad');
+ if(ok){kOn(k,1);P.ans.t++;P.ans.c++;P.act[day()]=(P.act[day()]||0)+1}else{delete SK()[k];mark(k,false);st(k).s=Math.min(st(k).s,1);g.bad.push(k)}g.i++;save();
+ setTimeout(()=>{if(CQ!==c)return;g.i>=g.q.length?cEnd():g.i%15===0&&g.q.length-g.i>4?cPause():cAsk()},ok?600:1500)}
+function cPause(){const g=P.chk;cSettle();scr.scrollTop=0;scr.innerHTML=`<div class="wel cwl"><div>${VG.svg('front')}<div class="F">${g.i} из ${g.q.length} проверено</div><p>Можно идти дальше или&nbsp;вернуться сюда потом, место сохранится</p><button class="btn" onclick="cAsk()">Дальше</button><button class="btn ghost" onclick="go('path')">Продолжить потом</button></div></div>`}
+/* на островах с ошибками задания собираются заново; где не знаешь больше половины, остров снова обычный */
+function cSettle(){CQ=null;const g=P.chk,b=g?g.bad:[];P.sk=P.sk||{};ISL.forEach(is=>{if(!is.v||!is.verbs.some(k=>b.includes(k)))return;kFresh(is);if(left(is).length>is.verbs.length/2)delete P.sk[is.id]});save()}
+function cEnd(){const g=P.chk,b=g.bad,n=g.q.length,few=b.length&&b.length<=8;cSettle();delete P.chk;FSEE=b.length?1:0;save();badgeCheck();chime(!b.length);scr.scrollTop=0;
+ scr.innerHTML=`<div class="wel cwl cend"><div>${VG.svg(b.length?'front':'jump')}<div class="F">${b.length===n?'Ничего страшного!':b.length?`${n-b.length} из ${n} точно знаешь`:n===1?'Точно знаешь!':'Все '+vw(n)+' точно знаешь!'}</div><p>${b.length?`Осталось выучить ${vw(b.length)}.${allFlags().length?(b.length===1?' На&nbsp;острове он отмечен флажком':' На&nbsp;островах они отмечены флажком'):''}`:'Можно лететь дальше'}</p>${b.length?`<div class="card cw">${b.map(cRow).join('')}</div>`:''}
+ ${few?`<button class="btn" onclick="fixRun(${kArr(b)},'path')">Выучить сейчас</button>`:''}<button class="btn ${few?'ghost':''}" onclick="go('path')">К пути</button></div></div>`}
+/* короткий разбор только этих слов */
+function fixRun(ks,back){const T=t=>shuf(ks).map(k=>({t,k}));FSEE=0;SS={kind:'train',fix:ks,q:[...ks.map(k=>({t:'intro',k})),...T('choose'),...T('write'),...T('sent')],i:0,back};tabs('');scr.className='';render()}
+function fixDone(ks){ks.forEach(k=>{if(!SK()[k]){kOn(k,1);st(k).due=day(1);kFresh(ISL.find(i=>i.id===VB[k].isl))}});kSettle();badgeCheck()}
+/* «Повторить», тренировка ошибок и контрольная: слово под флажком без ошибки — флажок снят */
+function flagOff(q,miss){const f=allFlags(),a=[...new Set(q.map(t=>t.k).filter(k=>f.includes(k)))],ok=a.filter(k=>!miss.includes(k));if(ok.length)fixDone(ok);return {ok,no:a.filter(k=>miss.includes(k))}}
+const fixBlock=(is,f)=>`<div class="fcard"><b>${FLAG()}${f.length===1?'Остался':'Осталось'} ${vw(f.length)}</b>${f.map(k=>`<div class="fw">${f3s(k)}<small>${VB[k].ru}</small></div>`).join('')}<button class="btn" onclick="fixRun(${kArr(f)},'island')">Выучить ${f.length===1?VB[f[0]].v[0]:'эти глаголы'}</button><div class="sub">${f.length*4} ${plural(f.length*4,'задание','задания','заданий')}, и&nbsp;флажок исчезнет</div></div>`;
+const waitBlock=u=>`<div class="fcard"><div class="fw" style="margin:0">Остров ждёт проверки<small>Проверь себя, и&nbsp;звёзды загорятся</small></div><button class="btn" onclick="cRun(${kArr(u)})">Проверить ${vw(u.length)}</button></div>`;
 /* начало: показывается один раз, пока прогресса нет */
 const isNew=()=>!P.hi&&!Object.keys(P.stars).length&&!Object.keys(P.S).length&&!Object.keys(P.prog).length;
 function wel(){tabs('');scr.scrollTop=0;scr.innerHTML=`<div class="wel"><div>${VG.svg('front')}<div class="F">С чего начнём?</div><p>Если часть глаголов ты уже знаешь, проходить их заново не нужно</p><button class="btn" onclick="kList()">Часть глаголов я знаю</button><button class="btn ghost" onclick="P.hi=1;save();go('path')">Начать с самого начала</button></div></div>`}
@@ -570,8 +619,8 @@ function kUpd(){document.querySelectorAll('.kc button').forEach(b=>b.classList.t
  const n=Object.keys(KW).filter(k=>KW[k]).length;$('#kok').textContent=n?`Готово: знаю ${vw(n)}`:'Готово'}
 function kOne(k){KW[k]=!KW[k];SFX.play('tap');kUpd()}
 function kAll(i){const v=ISL[i].verbs,f=v.every(k=>KW[k]);v.forEach(k=>KW[k]=!f);SFX.play('tap');kUpd()}
-function kDone(){ISL.forEach(is=>{if(!is.v||starsReal(is.id)>=2)return;let ch=0;is.verbs.forEach(k=>{if(KW[k]&&!SK()[k]){kOn(k);ch=1}else if(!KW[k]&&SK()[k]){kOff(k);ch=2}else if(!KW[k]&&status(k)===3){st(k).s=1;ch=1}});if(ch)kFresh(is);if(ch===2&&P.sk)delete P.sk[is.id]});
- kSettle();KMSG=Object.keys(SK()).length;go('path')}
+function kDone(){ISL.forEach(is=>{if(!is.v||starsReal(is.id)>=2)return;let ch=0;is.verbs.forEach(k=>{if(KW[k]&&!SK()[k]){kOn(k,status(k)===3);ch=1}else if(!KW[k]&&SK()[k]){kOff(k);ch=2}else if(!KW[k]&&status(k)===3){st(k).s=1;ch=1}});if(ch)kFresh(is);if(ch===2&&P.sk)delete P.sk[is.id]});
+ kSettle();cStart()}
 const kNote=()=>{if(!KMSG)return '';const n=KMSG;KMSG=0;return `<div class="knote"><b>${vw(n)} ты уже знаешь</b>Проверим их на контрольной. Ошибёшься, и глагол вернётся в путь</div>`};
 /* C. проверка острова */
 let KQ=null;
@@ -582,13 +631,13 @@ function kAsk(){const g=KQ,k=g.q[g.i],v=VB[k],sl=x=>x.replace(/\//g,' / ');g.o=k
  ${g.o.map((o,i)=>`<button class="opt" onclick="kAns(${i})">${sl(o[0])} — ${sl(o[1])}</button>`).join('')}<button class="btn ghost" style="margin-top:0.5rem;flex:none" onclick="kAns(-1)">Не знаю</button>`}
 function kAns(i){const g=KQ;if(!g||g.lock)return;g.lock=1;const E=[...document.querySelectorAll('.opt')],ok=i>=0&&!!g.o[i][2],k=g.q[g.i];g.o.forEach((o,j)=>{if(o[2])E[j].classList.add('ok')});if(i>=0&&!ok)E[i].classList.add('bad');SFX.play(ok?'ok':'bad');if(!ok)g.bad.push(k);
  setTimeout(()=>{if(KQ!==g)return;g.i++;g.i<g.q.length?kAsk():kEnd()},ok?600:1500)}
-function kEnd(){const g=KQ,is=ISL[CI],b=g.bad,n=b.length,lk=!unlocked(CI);KQ=null;g.q.forEach(k=>{if(b.includes(k))mark(k,false);else kOn(k,1)});P.act[day()]=(P.act[day()]||0)+1;kFresh(is);if(n){P.kt=P.kt||{};P.kt[is.id]=day()}kSettle();badgeCheck();chime(!n);
- scr.scrollTop=0;scr.innerHTML=`<div class="wel"><div>${VG.svg(n?'front':'jump')}<div class="F">${n?'Осталось выучить '+n:'Остров пройден!'}</div>${n?'':starRow(3,'big')}<p>${n===g.q.length?'Ничего страшного, выучим их по порядку':n?(n===1?'Только этот глагол: <b>':'Только эти глаголы: <b>')+b.map(k=>VB[k].v[0]).join(', ')+'</b>. Остальные проходить не нужно':'Три звезды сразу, можно лететь дальше'}</p>${n&&!lk?`<button class="btn" onclick="island(CI)">Выучить ${n===1?'его':'их'}</button>`:''}<button class="btn ${n&&!lk?'ghost':''}" onclick="go('path')">К пути</button></div></div>`}
+function kEnd(){const g=KQ,is=ISL[CI],b=g.bad,n=b.length;let lk;KQ=null;g.q.forEach(k=>{if(b.includes(k))mark(k,false);else{kOn(k,1);P.ans.t++;P.ans.c++}});P.act[day()]=(P.act[day()]||0)+1;kFresh(is);if(n){P.kt=P.kt||{};P.kt[is.id]=day()}kSettle();lk=!unlocked(CI)&&!passed(CI);badgeCheck();chime(!n);
+ scr.scrollTop=0;scr.innerHTML=`<div class="wel"><div>${VG.svg(n?'front':'jump')}<div class="F">${n?'Осталось выучить '+n:'Остров пройден!'}</div>${n?'':starRow(3,'big')}<p>${n===g.q.length?'Ничего страшного, выучим их по порядку':n?(n===1?'Только этот глагол: <b>':'Только эти глаголы: <b>')+b.map(k=>VB[k].v[0]).join(', ')+'</b>. Остальные проходить не нужно':'Три звезды сразу, можно лететь дальше'}</p>${n&&!lk?`<button class="btn" onclick="${flags(is).length?`fixRun(${kArr(b)},'island')`:'island(CI)'}">Выучить ${n===1?'его':'их'}</button>`:''}<button class="btn ${n&&!lk?'ghost':''}" onclick="go('path')">К пути</button></div></div>`}
 /* кнопка на острове */
-function kBtn(is){const n=left(is).length;if(!is.v||!n||starsReal(is.id)>=2)return '';if((P.kt||{})[is.id]===day())return `<div class="sub kt">Проверить себя ещё раз можно завтра</div>`;return `<button class="btn y" style="flex:none;margin-top:0.25rem" onclick="kTest()">Я это знаю, проверь меня</button><div class="sub kt">${n} ${plural(n,'вопрос','вопроса','вопросов')}, меньше минуты</div>`}
+function kBtn(is){if(flags(is).length||waits(is))return '';const n=left(is).length;if(!is.v||!n||starsReal(is.id)>=2)return '';if((P.kt||{})[is.id]===day())return `<div class="sub kt">Проверить себя ещё раз можно завтра</div>`;return `<button class="btn y" style="flex:none;margin-top:0.25rem" onclick="kTest()">Я это знаю, проверь меня</button><div class="sub kt">${n} ${plural(n,'вопрос','вопроса','вопросов')}, меньше минуты</div>`}
 /* контрольная: сначала отмеченные и ещё не проверенные (до 12 за часть), остальное как обычно */
-function kCtrl(is){const u=pick(is.verbs.filter(k=>SK()[k]&&!SK()[k].ok),12),d=deal(8,{from:is.verbs,key:is.id});return [...u,...d.filter(k=>!u.includes(k)).slice(0,Math.max(0,8-u.length))]}
-function kCheck(q,miss){const b=miss.filter(k=>SK()[k]);b.forEach(k=>{const x=st(k);delete SK()[k];x.s=Math.min(x.s,1);x.m=0;x.err=Math.max(1,x.err);kFresh(ISL.find(i=>i.id===VB[k].isl))});new Set(q.map(t=>t.k).filter(Boolean)).forEach(k=>{if(SK()[k])SK()[k].ok=1});save();return b}
+function kCtrl(is){const fl=allFlags().filter(k=>is.verbs.includes(k)),u=[...pick(fl,12),...pick(is.verbs.filter(nv),12)].slice(0,12),d=deal(8,{from:is.verbs,key:is.id});return [...u,...d.filter(k=>!u.includes(k)).slice(0,Math.max(0,8-u.length))]}
+function kCheck(q,miss){flagOff(q,miss);const b=miss.filter(k=>SK()[k]);b.forEach(k=>{const x=st(k);delete SK()[k];x.s=Math.min(x.s,1);x.m=0;x.err=Math.max(1,x.err);kFresh(ISL.find(i=>i.id===VB[k].isl))});new Set(q.map(t=>t.k).filter(Boolean)).forEach(k=>{if(SK()[k])SK()[k].ok=1});save();return b}
 const streak=()=>{let n=0;for(let d=0;;d--){if(P.act[day(d)])n++;else if(d<0||n)break;if(d<-400)break}return n};
 const alts=s=>s.toLowerCase().split('/');
 const lev=(a,b)=>{const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]};
@@ -718,9 +767,9 @@ function scene(o){const {W,y0,items:IT,chapters:CH}=o,cx=W/2,Wd=Math.min(W,600),
  [['tree',.07,.9],['house',.9,.8],['bush',.78,.8],['flowers',.34,.9],['apple',.2,.7]].forEach(([n,x,s],i)=>b+=put(n,X(x),finY+(i%2?196:204),s));b+=ani('hare',X(.6),finY+212,.85)+ani('sheep',X(.46),finY+232,.8);
  for(let d=Wd/2+40,k=0;d<W/2+30;d+=92,k++)for(const q of [-1,1])b+=put(['tree','bush','apple','flowers'][(k+(q>0?2:0))%4],cx+q*d,finY+200+k%2*14,.85);
  // кружки, подписи, названия
- let h='';pos.forEach(([x,yy],i)=>{const t=IT[i],s=-dir(chOf(i)),lo=t.state==='cur'?50:42;h+=`<button class="pn p-${t.state} ${t.ctrl?'p-ctrl':''}" data-i="${i}" style="left:${x}px;top:${yy}px">${t.state==='lock'?ic.lock:t.ctrl&&t.state!=='done'?ic.crown:t.state==='done'?ic.check:t.num}</button><div class="pl" style="top:${yy}px;${s>0?`left:${x+lo}px;max-width:${W-x-lo-6}px`:`right:${W-x+lo}px;max-width:${x-lo-6}px`}"><b>${t.n}</b>${t.s}${t.state!=='lock'?stars(t.stars):''}</div>`});
+ let h='';pos.forEach(([x,yy],i)=>{const t=IT[i],s=-dir(chOf(i)),lo=t.state==='cur'?50:42;h+=`<button class="pn p-${t.state} ${t.ctrl?'p-ctrl':''}" data-i="${i}" style="left:${x}px;top:${yy}px">${t.state==='lock'?ic.lock:t.ctrl&&t.state!=='done'?ic.crown:t.state==='done'?ic.check:t.num}${t.fl?FLAG(t.fl,s>0?'lf':''):''}</button><div class="pl ${t.fl?'fl':''}" data-i="${i}" style="top:${yy}px;${s>0?`left:${x+lo}px;max-width:${W-x-lo-6}px`:`right:${W-x+lo}px;max-width:${x-lo-6}px`}"><b>${t.n}</b>${t.s}${t.state!=='lock'?t.wait?stars(0).replace('"pst"','"pst hol"'):stars(t.stars):''}</div>`});
  const nm=c=>`<b class="${N[c][1]?'':'ru'}">${N[c][0]}</b>`;
- heads.forEach((yy,c)=>{const [a,z]=CH[c],d=IT.slice(a,z).filter(t=>t.state==='done'||t.stars>=2).length,sec=c>=o.open;h+=`<div class="pc ${sec?'sec':''}" data-c="${c}" style="top:${yy}px">${sec?`<b class="ru">Что там, в тумане?</b><small>откроется после контрольной</small>`:`${nm(c)}<small>${N[c][1]?N[c][1]+' · ':''}${d===z-a?'пройдено':d+' из '+(z-a)}</small>`}</div>`});
+ heads.forEach((yy,c)=>{const [a,z]=CH[c],d=IT.slice(a,z).filter(t=>!t.wait&&(t.state==='done'||t.stars>=2)).length,sec=c>=o.open;h+=`<div class="pc ${sec?'sec':''}" data-c="${c}" style="top:${yy}px">${sec?`<b class="ru">Что там, в тумане?</b><small>откроется после контрольной</small>`:`${nm(c)}<small>${N[c][1]?N[c][1]+' · ':''}${d===z-a?'пройдено':d+' из '+(z-a)}</small>`}</div>`});
  h+=`<div class="pc ${o.fin?'ok':'sec'}" data-c="4" style="top:${seaY+96}px">${o.fin?`${nm(4)}<small>${o.cert?'здесь твой сертификат':'собери все звёзды и получи сертификат'}</small>`:`<b class="ru">Что там, за морем?</b><small>узнаешь в конце пути</small>`}</div>`;
  // дымка
  let f=`<defs><linearGradient id="fgA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF5FF" stop-opacity="0"/><stop offset="1" stop-color="#EDF5FF" stop-opacity=".66"/></linearGradient><linearGradient id="fgB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF5FF" stop-opacity=".66"/><stop offset="1" stop-color="#EDF5FF" stop-opacity="0"/></linearGradient></defs>`;
@@ -732,7 +781,7 @@ function scene(o){const {W,y0,items:IT,chapters:CH}=o,cx=W/2,Wd=Math.min(W,600),
 function render(el,o){Z.boat2=`<g class="bob">${R.boat}</g>`;const s=scene(o);el.style.height=s.H+'px';el.querySelectorAll(':scope>:not(.pw-head)').forEach(x=>x.remove());el.insertAdjacentHTML('beforeend',s.html);const bal=el.querySelector('.pbal'),go=i=>{const [x,y]=s.balAt(i);bal.style.left=x+'px';bal.style.top=y+'px'};
  go(o.from!=null?o.from:o.cur);if(o.from!=null&&o.from!==o.cur)setTimeout(()=>go(o.cur),o.opening!=null?1500:500);
  if(o.opening!=null)setTimeout(()=>{const f=el.querySelector(`.fog[data-c="${o.opening}"]`);if(f){f.classList.add('open');o.onOpen&&o.onOpen();setTimeout(()=>f.remove(),2800)}},900);
- el.onclick=e=>{const n=e.target.closest('.pn');if(n)return o.onNode(+n.dataset.i);if(e.target.closest('.pc.ok'))return o.onCert&&o.onCert();
+ el.onclick=e=>{const n=e.target.closest('.pn,.pl.fl');if(n)return o.onNode(+n.dataset.i);if(e.target.closest('.pc.ok'))return o.onCert&&o.onCert();
   const fg=e.target.closest('.fog')||(e.target.closest('.pc.sec')&&el.querySelector(`.fog[data-c="${e.target.closest('.pc.sec').dataset.c}"]`));if(fg){fg.classList.add('peek');clearTimeout(fg._t);fg._t=setTimeout(()=>fg.classList.remove('peek'),2200);return o.onFog&&o.onFog(+fg.dataset.c)}
   const a=e.target.closest('.an');if(a){const i=a.querySelector('.i');if(i){i.classList.remove('poke');void i.getBoundingClientRect();i.classList.add('poke');setTimeout(()=>i.classList.remove('poke'),600)}}};
  /* звери за пределами экрана не двигаются, чтобы телефон не грелся */
@@ -742,17 +791,17 @@ return {render,NAMES}})();
 /* ===== HOME / PATH ===== */
 const CHAP=(()=>{const a=[];let b=0;ISL.forEach((is,i)=>{if(is.ctrl){a.push([b,i+1]);b=i+1}});return a})();
 let PSEEN=0;
-const kSub=is=>{const l=left(is).length,m=is.verbs.length;return starsReal(is.id)>=2||l===m?is.verbs.slice(0,2).map(k=>VB[k].v[0]).join(' · '):!l?'ты это знаешь':(P.sk||{})[is.id]?`повтори ${vw(l)}`:`осталось ${l} из ${m}`};
+const kSub=is=>{const f=flags(is);if(waits(is))return 'ждёт проверки';if(f.length)return `<span class="ptag">повтори ${f.length<3?kNames(f):vw(f.length)}</span>`;const l=left(is).length,m=is.verbs.length;return starsReal(is.id)>=2||l===m?is.verbs.slice(0,2).map(k=>VB[k].v[0]).join(' · '):!l?'ты это знаешь':(P.sk||{})[is.id]?`повтори ${vw(l)}`:`осталось ${l} из ${m}`};
 const ring=(n,m)=>{const a=n/m*62.8;return `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="#E3ECFA" stroke-width="3.4"/><circle cx="12" cy="12" r="10" fill="none" stroke="#6CC593" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="${a} 63" transform="rotate(-90 12 12)"/></svg>`};
 function home(){
  if(isNew())return wel();if(!P.hi){P.hi=1;save()}
  scr.className='pathv';
  const z=Z(),W=Math.round(scr.clientWidth/z),n=ISL.length,pass=passed;
  let cur=ISL.findIndex((is,i)=>!pass(i));if(cur<0)cur=n;
- const open=cur>=n?4:CHAP.findIndex(([a,b])=>cur>=a&&cur<b)+1,fin=cur>=n,all3=ISL.every(is=>starsOf(is.id)===3);
- const items=ISL.map((is,i)=>{const s=starsOf(is.id);return {n:is.name,s:is.ctrl?'вперемешку':kSub(is),ctrl:!!is.ctrl,num:i+1,stars:s,state:i===cur?'cur':!unlocked(i)&&!passed(i)?'lock':s===3?'done':'part'}});
- const dl=due().length,learned=ALL.filter(k=>status(k)===3).length,was=P.path||{cur,open,fin};
- scr.innerHTML=`<div class="pwrap"><div class="pw-head" id="pwh"><div class="hv"><div class="hvA"><div class="brand"><div class="bt">Irregular <span>Verbs</span></div><div class="bs">Тренажёр неправильных глаголов</div></div><div class="hchips"><span class="chp" title="глаголов выучено">${ring(learned,ALL.length)}${learned}<small>/${ALL.length}</small></span>${streak()?`<span class="chp f" title="дней подряд">${I('flame')}${streak()}</span>`:''}</div></div>${kNote()}${dl?`<button class="rp" onclick="startReview()"><i>${I('play')}</i><b>Повторить ${dl} ${plural(dl,'глагол','глагола','глаголов')}</b><small>ошибки и давние</small></button>`:''}</div></div><div class="pw" id="map" style="width:${W}px;zoom:${z}"></div></div>`;
+ const open=cur>=n?4:CHAP.findIndex(([a,b])=>cur>=a&&cur<b)+1,fin=cur>=n,all3=ISL.every(is=>starsOf(is.id)===3&&!waits(is));
+ const items=ISL.map((is,i)=>{const s=starsOf(is.id);return {n:is.name,s:is.ctrl?'вперемешку':kSub(is),ctrl:!!is.ctrl,num:i+1,stars:s,fl:waits(is)?0:flags(is).length,wait:waits(is),state:i===cur?'cur':waits(is)?'wait':flags(is).length?'done':!unlocked(i)&&!passed(i)?'lock':s===3?'done':'part'}});
+ const uv=unv().length,ck=uv&&P.chk&&P.chk.i&&P.chk.i<P.chk.q.length?P.chk:0,dl=uv?0:due().length,learned=ALL.filter(sure).length,was=P.path||{cur,open,fin};
+ scr.innerHTML=`<div class="pwrap"><div class="pw-head" id="pwh"><div class="hv"><div class="hvA"><div class="brand"><div class="bt">Irregular <span>Verbs</span></div><div class="bs">Тренажёр неправильных глаголов</div></div><div class="hchips"><span class="chp" title="глаголов выучено">${ring(learned,ALL.length)}${learned}<small>/${ALL.length}</small></span>${streak()?`<span class="chp f" title="дней подряд">${I('flame')}${streak()}</span>`:''}</div></div>${uv?`<button class="rp" onclick="cRun()"><i>${I('play')}</i><b>${ck?'Продолжить проверку':'Проверить '+vw(uv)}</b><small>${ck?ck.i+' из '+ck.q.length:cTime(uv)}</small></button>`:''}${dl?`<button class="rp" onclick="startReview()"><i>${I('play')}</i><b>Повторить ${dl} ${plural(dl,'глагол','глагола','глаголов')}</b><small>ошибки и давние</small></button>`:''}</div></div><div class="pw" id="map" style="width:${W}px;zoom:${z}"></div></div>`;
  const y0=Math.round($('#pwh').offsetHeight/z),opening=fin&&!was.fin?4:open>was.open?open-1:null;
  const sc=PATH.render($('#map'),{W,y0,items,chapters:CHAP,open,cur,fin,cert:all3,opening,from:was.cur<cur?was.cur:null,scroller:scr,zoom:z,
   onNode:i=>unlocked(i)||passed(i)||(ISL[i].v&&i<CHAP[Math.min(open,4)-1][1])?island(i):toast('Сначала собери 2 звезды на прошлом острове'),
@@ -760,7 +809,7 @@ function home(){
   onOpen:()=>SFX.play('open'),onFog:c=>toast(c===4?'Остров откроется в конце пути':'Туман уйдёт после контрольной')});
  if(!P.path||P.path.cur!==cur||P.path.open!==open||P.path.fin!==fin){P.path={cur,open,fin};save()}
  /* первый раз за вход — сверху, если есть что повторить; дальше — туда, где шар */
- const by=sc.balAt(cur)[1]*z,to=by-scr.clientHeight*.5;if($('.knote')){if(by>scr.clientHeight*.8)setTimeout(()=>{if($('.knote')&&scr.scrollTop<5)scr.scrollTo({top:to,behavior:'smooth'})},2600)}else if((PSEEN||!dl)&&by>scr.clientHeight*.8)scr.scrollTop=to;PSEEN=1;
+ if(FSEE){FSEE=0;const i=ISL.findIndex(is=>flags(is).length);if(i>=0){PSEEN=1;scr.scrollTop=Math.max(0,sc.balAt(i)[1]*z-scr.clientHeight*.4);return}}const by=sc.balAt(cur)[1]*z,to=by-scr.clientHeight*.5;if($('.knote')){if(by>scr.clientHeight*.8)setTimeout(()=>{if($('.knote')&&scr.scrollTop<5)scr.scrollTo({top:to,behavior:'smooth'})},2600)}else if((PSEEN||!dl)&&by>scr.clientHeight*.8)scr.scrollTop=to;PSEEN=1;
 }
 function plural(n,a,b,c){n=Math.abs(n)%100;const m=n%10;if(n>10&&n<20)return c;if(m>1&&m<5)return b;if(m===1)return a;return c}
 function toast(t){const d=document.createElement('div');d.textContent=t;d.style.cssText='position:absolute;left:50%;transform:translateX(-50%);width:min(26.25rem,calc(100% - 2.25rem));top:1.125rem;background:#23324D;color:#fff;border-radius:0.875rem;padding:0.6875rem 0.875rem;font-weight:700;font-size:0.84375rem;z-index:30;text-align:center;pointer-events:none';$('.phone').appendChild(d);setTimeout(()=>d.remove(),2200)}
@@ -769,13 +818,13 @@ function toast(t){const d=document.createElement('div');d.textContent=t;d.style.
 let CI=0;
 function island(i){CI=i;tabs('');scr.className='';scr.scrollTop=0;hush();const is=ISL[i],s=P.stars[is.id]||{},lf=left(is),lk=!unlocked(i)&&!passed(i),all=is.v&&!lf.length&&starsReal(is.id)<3,some=is.v&&lf.length&&lf.length<is.verbs.length&&starsReal(is.id)<3;
  const part=(n,ic,bg,col,t,d)=>{const pr=P.prog[is.id+'_'+n];const cont=pr&&pr.i>0&&pr.i<pr.q.length;
-  return `<button class="part ${lk?'lk':''}" onclick="${lk?`toast('Сначала собери 2 звезды на прошлом острове')`:`startPart(${n})`}"><div class="pi" style="background:${bg};color:${col}">${I(ic)}</div><div><b>${t}</b><small class="${cont?'cont':''}">${cont?'Продолжить · '+pr.i+' из '+pr.q.length:d}</small></div>${I(lk?'lock':'star','st'+(s[n]||all?' on':''))}</button>`};
- scr.innerHTML=`<div class="row sp" style="margin-bottom:0.375rem;flex:none"><button class="back" onclick="go('path')">${I('back')}</button>${starRow(starsOf(is.id))}</div>
+  return `<button class="part ${lk?'lk':''}" onclick="${lk?`toast('Сначала собери 2 звезды на прошлом острове')`:`startPart(${n})`}"><div class="pi" style="background:${bg};color:${col}">${I(ic)}</div><div><b>${t}</b><small class="${cont?'cont':''}">${cont?'Продолжить · '+pr.i+' из '+pr.q.length:d}</small></div>${I(lk?'lock':'star','st'+(s[n]||all&&!waits(is)?' on':''))}</button>`};
+ scr.innerHTML=`<div class="row sp" style="margin-bottom:0.375rem;flex:none"><button class="back" onclick="go('path')">${I('back')}</button>${starRow(waits(is)?0:starsOf(is.id))}</div>
  <div class="small">Остров ${i+1} · ${is.ctrl?'8 глаголов вперемешку':is.verbs.length+' '+plural(is.verbs.length,'глагол','глагола','глаголов')}</div>
  <div class="F" style="font-size:1.75rem;margin:0.125rem 0 0.75rem">${is.name}</div>
  <div class="card" style="margin-bottom:1rem;font-size:0.875rem;font-weight:700;line-height:1.45">${is.rule}</div>
- ${all?'<div class="knote" style="margin:0 0 1rem"><b>Ты это уже знаешь</b>Захочешь повторить, части открыты</div>':some?`<div class="knote" style="margin:0 0 1rem"><b>Осталось ${lf.length} из ${is.verbs.length}: ${lf.map(k=>VB[k].v[0]).join(', ')}</b>В заданиях будут только эти глаголы</div>`:''}${lk?`<div class="sub kt" style="margin-top:0;font-size:0.875rem">Остров пока закрыт. Если глаголы знакомы, проверь себя сразу</div>${kBtn(is)}`:''}
- <div class="small" style="margin-bottom:0.5rem">Три части · за каждую звезда</div>
+ ${waits(is)?waitBlock(is.verbs.filter(nv)):flags(is).length?fixBlock(is,flags(is)):all?'<div class="knote" style="margin:0 0 1rem"><b>Ты это уже знаешь</b>Захочешь повторить, части открыты</div>':some?`<div class="knote" style="margin:0 0 1rem"><b>Осталось ${lf.length} из ${is.verbs.length}: ${lf.map(k=>VB[k].v[0]).join(', ')}</b>В заданиях будут только эти глаголы</div>`:''}${lk?`<div class="sub kt" style="margin-top:0;font-size:0.875rem">Остров пока закрыт. Если глаголы знакомы, проверь себя сразу</div>${kBtn(is)}`:''}
+ <div class="small" style="margin-bottom:0.5rem">${flags(is).length||waits(is)?'Весь остров · по желанию':'Три части · за каждую звезда'}</div>
  ${part(1,'m1','#E3F0FF','#3D7FF5','Выбери',is.ctrl?'Выбери форму, собери из плиток':'Правило, знакомство, выбери форму, собери из плиток')}
  ${part(2,'m2','#FFF1CC','#B07A00','Послушай','Какое слово прозвучало, соедини звук и форму')}
  ${part(3,'m3','#FFE3DD','#E06A55','Напиши','Напиши форму, вставь её в предложение')}${lk?'':kBtn(is)}
@@ -810,7 +859,7 @@ let TR=null;
 function trainBlock(ks,back,again){TR={ks,back,again:again||''};return `<div class="small" style="margin-bottom:0.375rem">Стоит повторить</div><div class="card" style="padding:0.125rem 0.75rem;margin-bottom:1rem">${ks.map(k=>vrow(k,0,1)).join('')}</div>
  <button class="btn" style="margin-bottom:0.75rem;flex:none" onclick="startTrain()">Потренировать эти глаголы</button>`}
 function startTrain(){const {ks,back,again}=TR,q=[...shuf(ks).map(k=>({t:'choose',k})),...shuf(ks).map(k=>({t:'write',k})),...(ks.length<=6?shuf(ks).map(k=>({t:'sent',k})):[])];SS={kind:'train',q,i:0,back,again};tabs('');render()}
-function startReview(){const ks=pick(due(),10);const q=[];ks.forEach(k=>{q.push({t:'choose',k});q.push({t:'write',k})});SS={kind:'review',q:shuf(q),i:0};tabs('');render()}
+function startReview(){const fl=pick(allFlags(),10),ks=[...fl,...pick(due().filter(k=>!fl.includes(k)),10-fl.length)];const q=[];ks.forEach(k=>{q.push({t:'choose',k});q.push({t:'write',k})});SS={kind:'review',q:shuf(q),i:0};tabs('');render()}
 function sess(){return SS.kind==='part'?P.prog[SS.key]:SS}
 function closeS(){hush();if(SS.kind==='part')island(CI);else if(SS.kind==='train')goBack(SS.back);else go('path');SS=null}
 function goBack(b){b==='island'?island(CI):go(b)}
@@ -900,11 +949,12 @@ function checkS(){const s=sess(),t=s.q[s.i],v=VB[t.k],inp=$('#inp');if(inp.disab
 
 function finish(){const sp=Array.from({length:12},(_,i)=>{const a=i/12*6.28;return `<svg class="spark" style="left:50%;top:36%;--x:${Math.cos(a)*130}px;--y2:${Math.sin(a)*130}px"><use href="#star"/></svg>`}).join('');
  let title,sub,btn,big=false;const miss=[...new Set(sess().miss||[])],tr=SS.kind==='train',ag=SS.again;
- if(tr){title='Готово!';sub=miss.length?'Почти все глаголы уже крепче':'Теперь эти глаголы крепче';btn=`goBack('${SS.back}')`;chime()}
- else if(SS.kind==='review'){title='Повторение готово!';sub='Глаголы стали крепче';btn=`go('path')`;chime()}
+ if(tr&&SS.fix){fixDone(SS.fix);title=SS.fix.length===1?'Флажок снят!':'Флажки сняты!';sub='Завтра спросим ещё раз: <b>'+kNames(SS.fix)+'</b>';btn=`goBack('${SS.back}')`;chime(true)}
+ else if(tr){const fo=flagOff(sess().q,miss);title='Готово!';sub=fo.ok.length?(fo.ok.length===1?'Флажок снят: <b>':'Флажки сняты: <b>')+kNames(fo.ok)+'</b>':miss.length?'Почти все глаголы уже крепче':'Теперь эти глаголы крепче';btn=`goBack('${SS.back}')`;chime()}
+ else if(SS.kind==='review'){const fo=flagOff(sess().q,miss);title='Повторение готово!';sub=fo.no.length?'Ещё под флажком: <b>'+kNames(fo.no)+'</b>':fo.ok.length?(fo.ok.length===1?'Флажок снят: <b>':'Флажки сняты: <b>')+kNames(fo.ok)+'</b>':'Глаголы стали крепче';btn=`go('path')`;chime()}
  else{const is=ISL[CI],bk=is.ctrl?kCheck(sess().q,miss):[];P.stars[is.id]=P.stars[is.id]||{};P.stars[is.id][SS.n]=1;delete P.prog[SS.key];save();badgeCheck();const n=starsOf(is.id);big=n===3;
   const nx=ISL[CI+1];title=big?'Остров пройден!':'Часть пройдена!';
-  sub=big?'Все три звезды собраны':(n>=2&&nx?'Открыт следующий остров: '+nx.name:'Звёзд на острове: '+n+' из 3');if(bk.length)sub+='<br>Вернулись в путь: <b>'+bk.map(k=>VB[k].v[0]).join(', ')+'</b>';btn='island(CI)';chime(big)}
+  sub=big?'Все три звезды собраны':(n>=2&&nx?'Открыт следующий остров: '+nx.name:'Звёзд на острове: '+n+' из 3');if(bk.length)sub+='<br>Нужно повторить: <b>'+kNames(bk)+'</b>';btn='island(CI)';chime(big)}
  const n=SS.kind==='part'?starsOf(ISL[CI].id):3;
  scr.insertAdjacentHTML('beforeend',`<div class="over" style="position:fixed"></div>`);
  const o=document.createElement('div');o.className='over';o.innerHTML=`<div class="pop">${I('star','bigstar')}<div class="F" style="font-size:1.5625rem">${title}</div>
@@ -922,7 +972,7 @@ function verbs(){const q=VQ.toLowerCase();const hit=k=>!q||VB[k].v.join(' ').toL
  if(VM==='freq'){const list=ALL.filter(k=>hit(k)&&VB[k].rank>=lv[0]&&VB[k].rank<=lv[1]);
   body=`<div class="chips">${['Все '+ALL.length,'Beginner','Elementary','Intermediate'].map((t,i)=>`<button class="chip ${i===VL?'on':''}" onclick="VL=${i};verbs()">${t}</button>`).join('')}</div>
   <div class="card" style="padding:0.125rem 0.75rem"><div class="vrow n h"><span>#</span><span>V1</span><span>V2</span><span>V3</span><span></span></div>${list.map(k=>vrow(k,1)).join('')||'<div class="empty">Ничего не найдено</div>'}</div>`}
- else{body=ISL.filter(is=>!is.ctrl).map(is=>{const ks=is.verbs.filter(hit);if(q&&!ks.length)return '';const lr=is.verbs.filter(k=>status(k)===3).length,op=OPEN[is.id]||q;
+ else{body=ISL.filter(is=>!is.ctrl).map(is=>{const ks=is.verbs.filter(hit);if(q&&!ks.length)return '';const lr=is.verbs.filter(sure).length,op=OPEN[is.id]||q;
   return `<div class="grp"><button class="grp-h" onclick="OPEN['${is.id}']=!OPEN['${is.id}'];verbs()"><div class="gi">${is.gi}</div><div><b>${is.name}</b><small>${is.verbs.length} ${plural(is.verbs.length,'глагол','глагола','глаголов')} · выучено ${lr}</small></div>${I('chev','chev'+(op?' open':''))}</button>
   ${op?`<div style="margin-top:0.375rem">${ks.map(k=>vrow(k,0)).join('')}</div>`:`<div class="mbar"><i style="width:${lr/is.verbs.length*100}%"></i></div>`}</div>`}).join('')}
  scr.innerHTML=`<div class="row sp" style="margin-bottom:0.625rem;flex:none"><div class="hi">Глаголы</div>${ISL.some(is=>is.v&&starsReal(is.id)<2)?`<button class="klink" style="margin:0" onclick="kList('verbs')">${I('check')}Отметить, что уже знаю</button>`:''}</div>
@@ -1320,7 +1370,7 @@ const BADGES=[
  ['r60','Быстрые пальцы','15 форм за 60 секунд',()=>(P.rec60||0)>=15],
  ['games','Игрок','Сыграй во все 9 игр',()=>['60','pairs','build','tf','drop','run','jump','train','snow'].every(x=>(P.played||{})[x])],
  ['cards','30 карточек','30 раз «Знаю»',()=>Object.values(P.cm||{}).filter(x=>x===1).length>=30],
- ['all3','Всё небо','3 звезды на всех островах',()=>ISL.every(is=>starsOf(is.id)===3)]];
+ ['all3','Всё небо','3 звезды на всех островах',()=>ISL.every(is=>starsOf(is.id)===3&&!waits(is))]];
 function badgeCheck(){P.badges=P.badges||{};const n=BADGES.filter(b=>!P.badges[b[0]]&&b[3]());if(!n.length)return;n.forEach(b=>P.badges[b[0]]=day());save();setTimeout(()=>toast('Новая награда: '+n.map(b=>b[1]).join(', ')),500)}
 function badgesHTML(){P.badges=P.badges||{};const got=BADGES.filter(b=>P.badges[b[0]]).length,all3=!!P.badges.all3;
  return `<div class="small" style="margin:1rem 0 0.375rem">Награды · ${got} из ${BADGES.length}</div>
@@ -1328,7 +1378,7 @@ function badgesHTML(){P.badges=P.badges||{};const got=BADGES.filter(b=>P.badges[
  ${all3?`<button class="btn y" onclick="cert()">Мой сертификат</button>`:`<div class="card empty">Собери 3 звезды на всех островах — откроется сертификат</div>`}`}
 function cert(){const o=document.createElement('div');o.className='over';o.onclick=e=>{if(e.target===o)o.remove()};
  o.innerHTML=`<div class="pop">${I('star','bigstar')}<div class="small">Сертификат</div><div class="F" style="font-size:1.75rem;margin:0.25rem 0">Irregular <span class="hl">Verbs</span></div>
- <div class="F" style="font-size:1.25rem;margin:0.375rem 0">${NAME||''}</div><div class="sub" style="font-size:0.875rem;line-height:1.4">Пройдены все ${ISL.length} островов<br>Выучено глаголов: ${ALL.filter(k=>status(k)===3).length} из ${ALL.length}</div>
+ <div class="F" style="font-size:1.25rem;margin:0.375rem 0">${NAME||''}</div><div class="sub" style="font-size:0.875rem;line-height:1.4">Пройдены все ${ISL.length} островов<br>Выучено глаголов: ${ALL.filter(sure).length} из ${ALL.length}</div>
  <div class="small" style="margin:0.75rem 0 0.875rem">${new Date().toLocaleDateString('ru-RU')}</div><button class="btn" onclick="this.closest('.over').remove()">Ура!</button></div>`;$('.phone').appendChild(o)}
 
 /* ===== CARDS ===== */
@@ -1364,7 +1414,7 @@ function cardDone(){tabs('');
  <button class="btn ghost" style="flex:none" onclick="CM='home';go('cards')">К карточкам</button>`}
 
 /* ===== ME ===== */
-function me(){badgeCheck();const learned=ALL.filter(k=>status(k)===3).length,isl=ISL.filter(is=>starsOf(is.id)===3).length,acc=P.ans.t?Math.round(P.ans.c/P.ans.t*100):0;
+function me(){badgeCheck();const learned=ALL.filter(sure).length,isl=ISL.filter(is=>starsOf(is.id)===3&&!waits(is)).length,acc=P.ans.t?Math.round(P.ans.c/P.ans.t*100):0;
  const days=[...Array(7)].map((_,i)=>day(i-6)),max=Math.max(1,...days.map(d=>P.act[d]||0));
  const wd=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];const d=due(),weak=ALL.filter(k=>status(k)===1);
  scr.innerHTML=`<div class="hi" style="margin-bottom:0.75rem">${NAME?NAME+', твой прогресс':'Мой прогресс'}</div>${SFX.btn('sw')}
@@ -1372,7 +1422,7 @@ function me(){badgeCheck();const learned=ALL.filter(k=>status(k)===3).length,isl
  <div class="stat"><b>${isl}</b><span>островов из ${ISL.length}</span></div><div class="stat"><b>${acc}%</b><span>верных ответов</span></div></div>
  <div class="card" style="margin-bottom:0.875rem"><div class="small">Последние 7 дней</div><div class="week">${days.map(x=>{const n=P.act[x]||0;return `<div><i class="${n?(n>=max/2?'l2':'l1'):''}"></i>${wd[new Date(x).getDay()]}</div>`}).join('')}</div></div>
  <div class="row sp"><div class="small">Повторить сегодня · ${d.length}</div></div>
- ${d.length?`<div class="card" style="padding:0.125rem 0.75rem;margin:0.375rem 0 0.625rem">${d.slice(0,8).map(k=>`<div class="hard">${VB[k].v.join(' — ')}${P.S[k].err?`<em>${P.S[k].err} ${plural(P.S[k].err,'ошибка','ошибки','ошибок')}</em>`:''}</div>`).join('')}</div><button class="btn y" onclick="startReview()">Повторить сейчас</button>`
+ ${d.length?`<div class="card" style="padding:0.125rem 0.75rem;margin:0.375rem 0 0.625rem">${d.slice(0,8).map(k=>`<div class="hard">${VB[k].v.join(' — ')}${st(k).err?`<em>${P.S[k].err} ${plural(P.S[k].err,'ошибка','ошибки','ошибок')}</em>`:''}</div>`).join('')}</div><button class="btn y" onclick="startReview()">Повторить сейчас</button>`
  :`<div class="card empty" style="margin-top:0.375rem">На сегодня повторять нечего</div>`}
  ${weak.length?`<div class="small" style="margin:1rem 0 0.375rem">Часто ошибаюсь</div><div class="card" style="padding:0.125rem 0.75rem">${weak.map(k=>`<div class="hard">${VB[k].v.join(' — ')}<em>${P.S[k].err} ${plural(P.S[k].err,'ошибка','ошибки','ошибок')}</em></div>`).join('')}</div>`:''}
  ${badgesHTML()}
